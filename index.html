@@ -125,6 +125,14 @@ select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--l
 footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
 footer .links{display:flex;gap:16px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin:14px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;padding:7px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.seg button b{font-size:1rem}
+.seg button small{font-size:.68rem;color:var(--muted);text-align:center}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.seg button.on small{color:var(--accent-ink);opacity:.85}
+.hchap{margin:16px 0 2px;font-size:.95rem;color:var(--accent)}
+.tlist .hchap:first-child{margin-top:0}
 /* overzicht */
 .box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
 .box h2{margin:0 0 10px}
@@ -177,7 +185,173 @@ footer .links{display:flex;gap:16px}
    object toe aan HOOFDSTUKKEN met dezelfde velden.
    les: "l1" / "l2" / "l3" = één les, "mix" = over het hele hoofdstuk
    ===================================================================== */
-const HOOFDSTUKKEN = [{
+const HOOFDSTUKKEN = [
+{
+id:"h1",
+titel:"H1 – Historisch denken",
+lessen:[
+  {id:"l1", kort:"Les 1 · Referentiekader"},
+  {id:"l2", kort:"Les 2 · Redeneren"},
+  {id:"l3", kort:"Les 3 · Bronnen"}
+],
+kaarten:[
+ ["l1","begrip","verleden","alles wat ooit gebeurd is; dat verandert niet meer"],
+ ["l1","begrip","geschiedenis","de wetenschap die het verleden van de mens bestudeert: ons verhaal erover"],
+ ["l1","begrip","historisch denken","de manier waarop je aan geschiedenis doet, met vaste vragen (wat, wanneer, waar, hoe weten we dat?)"],
+ ["l1","begrip","historisch referentiekader","het kader van tijd, ruimte en domein waarin je iets situeert"],
+ ["l1","begrip","tijdvak","een periode in de geschiedenis (bv. de middeleeuwen)"],
+ ["l1","begrip","scharnierdatum","een datum waarop het ene tijdvak overgaat in het volgende (bv. 476)"],
+ ["l1","begrip","Westerse tijdrekening","afspraak tussen historici, gebaseerd op gebeurtenissen van één cultuur (Europa)"],
+ ["l1","begrip","lokaal","op het niveau van een dorp of stad (bv. Gent)"],
+ ["l1","begrip","regionaal","op het niveau van een streek (bv. Vlaanderen)"],
+ ["l1","begrip","nationaal","op het niveau van een land (bv. België)"],
+ ["l1","begrip","continentaal (schaal)","op het niveau van een werelddeel (bv. Europa)"],
+ ["l1","begrip","mondiaal / globaal","op het niveau van de hele wereld (bv. wereldhandel)"],
+ ["l1","begrip","stedelijke ruimte","een gebied met steden (bv. middeleeuws Brugge)"],
+ ["l1","begrip","rurale ruimte","het platteland (bv. een dorp met boeren en akkers)"],
+ ["l1","begrip","continentale ruimte","een gebied dat vooral via het land verbonden is"],
+ ["l1","begrip","maritieme ruimte","een gebied dat verbonden is met de zee (bv. handel via de Middellandse Zee)"],
+ ["l1","begrip","open samenleving","vrij verkeer van mensen, goederen en ideeën"],
+ ["l1","begrip","gesloten samenleving","geen vrij verkeer van mensen, goederen en ideeën"],
+ ["l1","begrip","centrum","het middelpunt van een gebied (bv. Aken in het rijk van Karel de Grote)"],
+ ["l1","begrip","periferie","de rand van een gebied (bv. een mark)"],
+ ["l1","begrip","politiek domein","alles over bestuur, macht en wetten"],
+ ["l1","begrip","economisch domein","alles over geld, handel, werk en voedsel"],
+ ["l1","begrip","sociaal domein","alles over mensen en hun plaats in de samenleving"],
+ ["l1","begrip","cultureel domein","alles over geloof, kunst, wetenschap, onderwijs en gewoonten"],
+ ["l1","begrip","historische vraag","een open onderzoeksvraag over het verleden (O-W-W-V)"],
+ ["l1","datum","3500 v.C.","het eerste schrift: begin van het Oude Nabije Oosten"],
+ ["l1","datum","800 v.C.","ontstaan van de stadstaten: begin van de Klassieke Oudheid"],
+ ["l1","datum","476","val van het West-Romeinse Rijk: begin van de middeleeuwen"],
+ ["l1","datum","1492","Columbus (her)ontdekt Amerika: begin van de vroegmoderne tijd"],
+ ["l1","datum","1789","de Franse Revolutie: begin van de moderne tijd"],
+ ["l1","datum","1945","einde van de Tweede Wereldoorlog: begin van de hedendaagse tijd"],
+ ["l2","begrip","historische redeneerwijzen","de verbanden waarmee je het verleden ordent en verklaart"],
+ ["l2","begrip","oorzaak","de reden waarom iets gebeurt; die bestaat al langer (het kruitvat)"],
+ ["l2","begrip","aanleiding","de directe aanzet die iets doet losbarsten (de lucifer)"],
+ ["l2","begrip","gevolg","wat er gebeurt door iets anders: het effect"],
+ ["l2","begrip","toeval","iets wat onverwacht, zonder bedoeling gebeurt"],
+ ["l2","begrip","evolutie","een verandering die geleidelijk gebeurt"],
+ ["l2","begrip","revolutie","een verandering die snel gebeurt"],
+ ["l2","begrip","continuïteit","iets blijft hetzelfde"],
+ ["l2","begrip","discontinuïteit","iets verandert"],
+ ["l3","begrip","historische bron","iets uit het verleden dat ons informatie geeft (bv. een middeleeuwse brief)"],
+ ["l3","begrip","historisch werk","onderzoek of voorstelling die achteraf over het verleden gemaakt wordt (bv. een geschiedenisboek)"],
+ ["l3","begrip","primaire bron","een bron gemaakt tijdens de periode die je onderzoekt"],
+ ["l3","begrip","secundaire bron","een bron die later gemaakt is"],
+ ["l3","begrip","primair werk","werk van iemand uit die tijd die het meemaakte, maar ook andere bronnen gebruikt (bv. kroniek van een monnik)"],
+ ["l3","begrip","ooggetuige","iemand die de gebeurtenis zelf gezien heeft"],
+ ["l3","begrip","bruikbaarheid","hoe geschikt een bron is om jouw vraag te beantwoorden"],
+ ["l3","begrip","standplaatsgebondenheid","mensen kijken vanuit hun eigen achtergrond naar het verleden"],
+ ["l3","begrip","multiperspectiviteit","een gebeurtenis bekijken vanuit verschillende standpunten"],
+ ["l3","begrip","presentisme","het verleden beoordelen met de normen van vandaag"],
+ ["l3","begrip","anachronisme","iets uit onze tijd ten onrechte in het verleden plaatsen"],
+ ["l3","begrip","beeldvorming","het beeld dat mensen van een gebeurtenis of persoon hebben"],
+ ["l3","begrip","reconstructie","geschiedenis is een nagebouwd verhaal op basis van bronnen, met ontbrekende stukjes"],
+ ["l3","persoon","Einhard","dienaar en biograaf van Karel de Grote (Vita Karoli): ooggetuige, dus bruikbare bron"],
+ ["l3","persoon","Jan van Mandeville","schreef in 1356 een reisverhaal dat grotendeels fictie is: kritisch lezen!"],
+ ["l1","persoon","Columbus","(her)ontdekte Amerika in 1492: scharnierdatum"]
+],
+sorteer:[
+ {id:"h1-s-l1-domein",les:"l1",titel:"Welk domein?",opdracht:"Bij welk domein hoort het? (Baas – Brood – Buren – Boeken)",
+  kolommen:["Politiek","Economisch","Sociaal","Cultureel"],
+  items:[["De Lex Salica",0],["Verdrag van Verdun",0],["Een koning bestuurt een land",0],["Ruilhandel",1],["Boeren verbouwen graan",1],["Handel via de zee",1],["Jarls, karls en thralls",2],["Verdeling tussen rijk en arm",2],["Karolingische minuskel",3],["Kerken bouwen",3],["Paleisscholen",3]]},
+ {id:"h1-s-l1-ruimte",les:"l1",titel:"Welke soort ruimte?",opdracht:"Stad of platteland? Over land of over zee?",
+  kolommen:["Stedelijk","Ruraal","Continentaal","Maritiem"],
+  items:[["Middeleeuws Brugge",0],["Een stad met markten en ambachten",0],["Een dorp met boeren en akkers",1],["Het platteland",1],["Handel tussen Duitsland en Frankrijk",2],["Verbonden over land",2],["Handel via de Middellandse Zee",3],["Vikingen varen over de Noordzee",3]]},
+ {id:"h1-s-l1-vraag",les:"l1",titel:"Historische vraag of niet?",opdracht:"Is het een goede historische vraag (open, over het verleden)?",
+  kolommen:["Wel historisch","Niet historisch"],
+  items:[["Waarom viel het West-Romeinse Rijk?",0],["Waarom trokken de Vikingen in de 9e eeuw naar Europa?",0],["Hoe bestuurde Karel de Grote het Frankische Rijk in de 8e eeuw?",0],["Moeten we de standbeelden van Leopold II verwijderen?",1],["Hoe worden aardbevingen veroorzaakt?",1],["Wat is je lievelingsridder?",1]]},
+ {id:"h1-s-l2-cont",les:"l2",titel:"Blijft het of verandert het?",opdracht:"Is het een voorbeeld van continuïteit of discontinuïteit?",
+  kolommen:["Continuïteit (blijft)","Discontinuïteit (verandert)"],
+  items:[["Het christendom bleef bestaan na de val van Rome",0],["Latijn blijft de taal van de Kerk",0],["Alchemie leeft verder als voorloper van de scheikunde",0],["Het Romeinse bestuur verdween na 476",1],["Onderwijs voor weinig kinderen ➜ nu voor iedereen",1],["De geldeconomie verdwijnt",1]]},
+ {id:"h1-s-l2-evo",les:"l2",titel:"Evolutie of revolutie?",opdracht:"Gaat de verandering geleidelijk of snel?",
+  kolommen:["Evolutie (geleidelijk)","Revolutie (snel)"],
+  items:[["Landbouwtechnieken verbeteren stap voor stap",0],["Het West-Romeinse Rijk verzwakt eeuwenlang",0],["Talen veranderen langzaam",0],["De Franse Revolutie (1789)",1],["Een koning wordt plots afgezet",1],["Een uitvinding verandert alles op korte tijd",1]]},
+ {id:"h1-s-l3-bron",les:"l3",titel:"Primair of secundair?",opdracht:"Gemaakt in de tijd zelf (primair) of later (secundair)?",
+  kolommen:["Primair","Secundair"],
+  items:[["Een Romeinse munt uit de Romeinse tijd",0],["Verwarmingssysteem van een Romeinse villa",0],["Munt met Karel de Grote (812–814)",0],["Einhard over Karel de Grote, zijn meester",0],["De film Saving Private Ryan (1998) over 1944",1],["Gregorius van Tours over Clovis, twee generaties later",1],["Een geschiedenisboek van nu over de Vikingen",1]]},
+ {id:"h1-s-l3-bruik",les:"l3",titel:"Bruikbaar of niet?",opdracht:"Vraag: Hoe was Karel de Grote gekleed als hij rondreisde? Is de bron bruikbaar?",
+  kolommen:["Bruikbaar","Niet bruikbaar"],
+  items:[["Einhard: dienaar en ooggetuige, beschrijft zijn kleding",0],["Een tekening van iemand die Karel zelf zag reizen",0],["Een munt met Karels beeltenis uit zijn tijd",0],["Een moderne grappige cartoon",1],["Een sprookjesboek over ridders",1],["Een film uit 2020 met verzonnen kostuums",1]]},
+ {id:"h1-s-mix-redeneer",les:"mix",titel:"Welke redeneerwijze?",opdracht:"Benoem de redeneerwijze.",
+  kolommen:["Oorzaak","Gevolg","Toeval"],
+  items:[["De Salische erfwet ➜ later Verdun",0],["Hongersnood ➜ volksverhuizingen",0],["Door Verdun werd het rijk zwak",1],["Door de volksverhuizingen kwam Rome onder druk",1],["Langdurige honger maakt mensen bereid tot opstand",1],["Een archeoloog vindt per ongeluk een schat",2],["Een storm vernielt onverwacht een vloot",2]]}
+],
+volgorde:[
+ {id:"h1-v-tijdvakken",les:"l1",titel:"De tijdvakken",opdracht:"Zet de tijdvakken van oud naar nieuw.",
+  items:["Prehistorie","Oude Nabije Oosten","Klassieke Oudheid","Middeleeuwen","Vroegmoderne tijd","Moderne tijd","Hedendaagse tijd"],
+  jaren:["","vanaf 3500 v.C.","vanaf 800 v.C.","vanaf 476","vanaf 1492","vanaf 1789","vanaf 1945"]},
+ {id:"h1-v-scharnier",les:"l1",titel:"De scharnierdata",opdracht:"Zet de gebeurtenissen van vroegst naar laatst.",
+  items:["Het eerste schrift","Ontstaan van de stadstaten","Val van het West-Romeinse Rijk","Columbus (her)ontdekt Amerika","De Franse Revolutie","Einde van de Tweede Wereldoorlog"],
+  jaren:["3500 v.C.","800 v.C.","476","1492","1789","1945"]},
+ {id:"h1-v-schaal",les:"l1",titel:"Van klein naar groot",opdracht:"Zet de schalen van klein naar groot.",
+  items:["Lokaal (Gent)","Regionaal (Vlaanderen)","Nationaal (België)","Continentaal (Europa)","Mondiaal (de wereld)"]},
+ {id:"h1-v-stappen",les:"l3",titel:"Stappenplan bronanalyse",opdracht:"In welke volgorde werk je met een bron?",
+  items:["Context bepalen: welke soort bron?","Situeren in tijd, ruimte en domein","Denken MET de bron: informatie eruit halen","Denken OVER de bron: is ze bruikbaar?"]},
+ {id:"h1-v-verdun",les:"l2",titel:"Oorzaak, aanleiding, gebeurtenis, gevolg",opdracht:"Zet het voorbeeld van Verdun in de juiste volgorde.",
+  items:["Oorzaak: de Salische erfwet","Aanleiding: de zonen van Lodewijk vechten om de erfenis","Gebeurtenis: Verdrag van Verdun (843)","Gevolg: zwak rijk, Vikingen vallen makkelijk aan"]}
+],
+verbind:[
+ {id:"h1-c-l1-schaal",les:"l1",titel:"Schalen",opdracht:"Verbind elke schaal met een voorbeeld.",
+  paren:[["lokaal","de geschiedenis van Gent"],["regionaal","de geschiedenis van Vlaanderen"],["nationaal","de geschiedenis van België"],["continentaal","de geschiedenis van Europa"],["mondiaal","de wereldhandel"]]},
+ {id:"h1-c-l1-begr",les:"l1",titel:"Begrippen van les 1",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["tijdvak","een periode in de geschiedenis"],["scharnierdatum","overgang tussen twee tijdvakken"],["referentiekader","tijd + ruimte + domein"],["centrum","het middelpunt van een gebied"],["periferie","de rand van een gebied"],["open samenleving","vrij verkeer van mensen en ideeën"],["gesloten samenleving","geen vrij verkeer van mensen en ideeën"]]},
+ {id:"h1-c-l2-redeneer",les:"l2",titel:"Redeneerwijzen",opdracht:"Verbind elke redeneerwijze met de uitleg.",
+  paren:[["oorzaak","de reden, bestaat al langer (kruitvat)"],["aanleiding","de directe aanzet (lucifer)"],["gevolg","het effect"],["toeval","gebeurt onverwacht"],["evolutie","geleidelijke verandering"],["revolutie","snelle verandering"]]},
+ {id:"h1-c-l3-begr",les:"l3",titel:"Kritisch denken",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["standplaatsgebondenheid","kijken vanuit je eigen achtergrond"],["multiperspectiviteit","verschillende standpunten bekijken"],["presentisme","oordelen met de normen van nu"],["beeldvorming","het beeld dat mensen van iets hebben"],["anachronisme","iets van nu in het verleden plakken"],["bruikbaarheid","geschikt om je vraag te beantwoorden"]]},
+ {id:"h1-c-l3-bronnen",les:"l3",titel:"Soorten bronnen",opdracht:"Verbind elke soort met een voorbeeld.",
+  paren:[["historische bron","een brief uit de middeleeuwen"],["historisch werk","een geschiedenisboek van nu"],["primair werk","kroniek van een middeleeuwse monnik"],["secundaire bron","Gregorius van Tours over Clovis"],["ooggetuige","Einhard, dienaar van Karel de Grote"]]},
+ {id:"h1-c-mix-tijd",les:"mix",titel:"Scharnierdatum en tijdvak",opdracht:"Welk tijdvak begint op deze datum?",
+  paren:[["3500 v.C.","Oude Nabije Oosten"],["800 v.C.","Klassieke Oudheid"],["476","Middeleeuwen"],["1492","Vroegmoderne tijd"],["1789","Moderne tijd"],["1945","Hedendaagse tijd"]]}
+],
+mc:[
+ ["l1","Wat is het verschil tussen het verleden en geschiedenis?",["Het verleden is wat gebeurd is, geschiedenis is ons verhaal erover","Er is geen verschil","Geschiedenis is alles wat gebeurd is, het verleden is een vak op school","Het verleden gaat over koningen, geschiedenis over gewone mensen"],0,"Het verleden verandert niet meer; geschiedenis (ons verhaal) kan wel veranderen."],
+ ["l1","Uit welke 3 delen bestaat het historisch referentiekader?",["Tijd, ruimte en domein","Oorzaak, gevolg en toeval","Bron, werk en maker","Koning, Kerk en volk"],0,"Wanneer? Waar? Over wat?"],
+ ["l1","Welke scharnierdatum hoort bij het begin van de middeleeuwen?",["476","1492","800 v.C.","1789"],0,"476 = val van het West-Romeinse Rijk."],
+ ["l1","Wat gebeurde er in 1492?",["Columbus (her)ontdekt Amerika","De Franse Revolutie","Val van het West-Romeinse Rijk","Het eerste schrift"],0,"1492 = begin van de vroegmoderne tijd."],
+ ["l1","Met welke gebeurtenis begint de hedendaagse tijd?",["Einde van de Tweede Wereldoorlog (1945)","De Franse Revolutie (1789)","Columbus (1492)","Het eerste schrift (3500 v.C.)"],0,"1945 = einde van WO II."],
+ ["l1","Waarom wordt de Westerse tijdrekening niet overal gebruikt?",["Ze is gebaseerd op gebeurtenissen van één cultuur","Omdat ze te moeilijk is","Omdat andere landen geen geschiedenis hebben","Omdat ze pas sinds 1945 bestaat"],0,"Een tijdrekening is een afspraak. Mexico had bv. geen Klassieke Oudheid."],
+ ["l1","Wat is het juiste rijtje van klein naar groot?",["lokaal – regionaal – nationaal – continentaal – mondiaal","regionaal – lokaal – nationaal – mondiaal – continentaal","lokaal – nationaal – regionaal – continentaal – mondiaal","nationaal – lokaal – regionaal – mondiaal – continentaal"],0,"Gent – Vlaanderen – België – Europa – de wereld."],
+ ["l1","Een maritieme ruimte is een gebied dat …",["verbonden is met de zee","vooral uit steden bestaat","het platteland is","via het land verbonden is"],0,"Maritiem = zee. Continentaal = over land."],
+ ["l1","Bij welk domein hoort ruilhandel?",["Economisch","Politiek","Sociaal","Cultureel"],0,"Economisch = geld, handel, werk, voedsel (Brood)."],
+ ["l1","Bij welk domein hoort de verdeling tussen rijk en arm?",["Sociaal","Politiek","Economisch","Cultureel"],0,"Sociaal = mensen en hun plaats in de samenleving (Buren)."],
+ ["l1","Welke 4 bouwstenen heeft een goede historische vraag?",["Onderwerp, wanneer, waar, vraagwoord","Wie, wat, waar, ja/nee","Bron, maker, datum, domein","Oorzaak, gevolg, toeval, aanleiding"],0,"Geheugensteun: O-W-W-V."],
+ ["l1","‘Moeten we de standbeelden van Leopold II verwijderen?’ is een historische vraag.",["Waar","Niet waar"],1,"Het is een vraag over een keuze of mening van nu, niet over het verleden."],
+ ["l1","‘Klopt het beeld dat de middeleeuwen duister waren?’ is een goede historische vraag.",["Waar","Niet waar"],1,"Het is een gesloten ja/nee-vraag. Beter: ‘Waarom waren de middeleeuwen geen duistere periode?’"],
+ ["l1","Wat doe je eerst als je een historische vraag beantwoordt?",["Het werkwoord in de vraag onderlijnen","Meteen je mening geven","De bron overschrijven","Een tekening maken"],0,"Daarna herhaal je de vraag en combineer je bron en kennis."],
+ ["l2","Wat is het verschil tussen een oorzaak en een aanleiding?",["Een oorzaak bestaat al langer, een aanleiding is de directe aanzet","Er is geen verschil","Een aanleiding komt na het gevolg","Een oorzaak is altijd toeval"],0,"Oorzaak = kruitvat, aanleiding = lucifer."],
+ ["l2","Een archeoloog vindt per ongeluk een Romeinse schat. Welke redeneerwijze is dat?",["Toeval","Oorzaak","Revolutie","Continuïteit"],0,"Het gebeurt onverwacht, zonder bedoeling."],
+ ["l2","Landbouwtechnieken verbeteren stap voor stap. Dat is …",["evolutie","revolutie","toeval","aanleiding"],0,"Evolutie = geleidelijk. Revolutie = snel."],
+ ["l2","Het christendom bleef bestaan na de val van Rome. Dat is een voorbeeld van …",["continuïteit","discontinuïteit"],0,"Continuïteit = iets blijft hetzelfde."],
+ ["l2","Bij het Verdrag van Verdun is de Salische erfwet de …",["oorzaak","aanleiding","gevolg","toeval"],0,"De erfwet bestond al lang; de ruzie tussen de zonen was de aanleiding."],
+ ["l2","Het verleden kan veranderen, de geschiedenis niet.",["Waar","Niet waar"],1,"Omgekeerd: het verleden blijft hetzelfde, ons verhaal erover (geschiedenis) kan veranderen."],
+ ["l2","Onze kennis van het verleden is altijd volledig.",["Waar","Niet waar"],1,"Er ontbreken altijd stukjes: geschiedenis is een reconstructie."],
+ ["l3","Wat is een primaire bron?",["Een bron gemaakt tijdens de periode die je onderzoekt","Een bron die later gemaakt is","De belangrijkste bron","Een bron van een leerkracht"],0,"Primair = eerste hand, toen gemaakt."],
+ ["l3","De film Saving Private Ryan (1998) over D-Day is een …",["secundaire bron","primaire bron"],0,"Hij werd lang na 1944 gemaakt."],
+ ["l3","Wat is een historisch werk?",["Iets wat achteraf over het verleden gemaakt is, op basis van bronnen","Elk voorwerp uit het verleden","Een werk van een ooggetuige","Een gebouw uit de middeleeuwen"],0,"Bv. een geschiedenisboek of een film."],
+ ["l3","Welke bron is NIET bruikbaar voor ‘Hoe was Karel de Grote gekleed?’",["Een moderne cartoon","Einhard, zijn dienaar","Een munt uit 812–814 met zijn beeltenis"],0,"De cartoonist heeft Karel nooit gezien en maakt grappen."],
+ ["l3","Wat is presentisme?",["Het verleden beoordelen met de normen van vandaag","Cadeautjes geven in de middeleeuwen","Alleen over het heden praten","Een bron van nu gebruiken"],0,"Bv. middeleeuwers dom noemen omdat ze geen moderne wetenschap kenden."],
+ ["l3","Een monnik schrijft negatiever over Vikingen dan een Viking zelf. Hoe heet dat?",["Standplaatsgebondenheid","Presentisme","Toeval","Evolutie"],0,"Je kijkt vanuit je eigen achtergrond."],
+ ["l3","Je bekijkt de versie van de Franken én die van de Vikingen. Hoe heet dat?",["Multiperspectiviteit","Standplaatsgebondenheid","Anachronisme","Beeldvorming"],0,"Multi = veel, perspectief = standpunt."],
+ ["l3","Wat is stap 1 van het stappenplan voor bronanalyse?",["De context bepalen","Denken over de bron","Je mening geven","De bron vergelijken met een film"],0,"1 context, 2 denken MET, 3 denken OVER."],
+ ["l3","Het reisverhaal van Jan van Mandeville (1356) mag je zomaar geloven.",["Waar","Niet waar"],1,"Veel is fictie: je moet kritisch lezen."],
+ ["l3","‘De middeleeuwen waren alleen maar donker en gewelddadig.’ Dat is een voorbeeld van …",["beeldvorming","multiperspectiviteit","continuïteit","een primaire bron"],0,"Beeldvorming = het beeld dat mensen van iets hebben."]
+],
+gaten:[
+ {id:"h1-g-l1",les:"l1",titel:"Situeren",
+  tekst:"Een historicus situeert alles in het historisch {referentiekader}: tijd, {ruimte} en domein. De tijd verdelen we in {tijdvakken}, gescheiden door {scharnierdata}. De middeleeuwen beginnen in {476}. Dat is de {Westerse} tijdrekening: een {afspraak} die niet overal geldt. Een goede historische vraag is een {open} vraag over het verleden.",
+  extra:["toeval","1492","gesloten"]},
+ {id:"h1-g-l2",les:"l2",titel:"Redeneren",
+  tekst:"De reden waarom iets gebeurt, heet de {oorzaak}. De directe aanzet heet de {aanleiding}. Wat erna komt, is het {gevolg}. Iets onverwachts heet {toeval}. Een geleidelijke verandering is een {evolutie}, een snelle een {revolutie}. Als iets hetzelfde blijft, spreken we van {continuïteit}.",
+  extra:["presentisme","bron","domein"]},
+ {id:"h1-g-l3",les:"l3",titel:"Bronnen",
+  tekst:"Een bron gemaakt in de tijd zelf, is een {primaire} bron. Een bron die later gemaakt is, is {secundair}. Een geschiedenisboek is een historisch {werk}. Eerst bepaal je de {context}, dan denk je met en {over} de bron. Je beoordeelt de {bruikbaarheid}. Een monnik kijkt anders naar Vikingen dan een Viking: dat is {standplaatsgebondenheid}.",
+  extra:["revolutie","lokaal","toeval"]}
+]
+},
+{
 id:"h2",
 titel:"H2 – Germanen, Franken en Vikingen",
 lessen:[
@@ -443,7 +617,335 @@ gaten:[
   tekst:"Vanaf 793 gingen de {Vikingen} op {plundertochten} in Europa, maar ze deden ook aan {handel}. In {Engeland} veroverden ze een groot gebied: de Danelaw. In het {Frankische Rijk} was de koning te traag om te helpen. Lokale heren beschermden de mensen met {mottekastelen}. Toen het leen erfelijk werd, ontstond het {feodale stelsel}.",
   extra:["Verdrag van Verdun","ruilhandel","Lex Salica"]}
 ]
-}];
+},
+{
+id:"h4",
+titel:"H4 – Macht in de middeleeuwen",
+lessen:[
+  {id:"l1", kort:"Les 1 · Samenleving en beeld"},
+  {id:"l2", kort:"Les 2 · De standen"},
+  {id:"l3", kort:"Les 3 · Het leenstelsel"}
+],
+kaarten:[
+ ["l1","begrip","versmelting","het samengaan van culturen tot één nieuwe samenleving (Germaans + Romeins + christelijk)"],
+ ["l1","begrip","Germaans","wat hoort bij de Germaanse volkeren en hun talen (bv. Nederlands, Duits)"],
+ ["l1","begrip","Romaans","wat hoort bij de talen die uit het Latijn ontstonden (bv. Frans)"],
+ ["l1","begrip","taalgrens","grens tussen gebieden waar men een andere taal spreekt"],
+ ["l1","begrip","Gallo-Romeinen","de Romeinse bevolking die in Gallië woonde"],
+ ["l1","begrip","toponiem","een plaatsnaam (bv. op -gem of -zele)"],
+ ["l1","begrip","taaleiland","plek waar men een andere taal spreekt dan in de omgeving"],
+ ["l1","begrip","bisschop","belangrijke leider in de Kerk, bestuurt een bisdom; raadgever van de koning"],
+ ["l1","begrip","abt","het hoofd van een klooster (abdij)"],
+ ["l1","begrip","industrialisatie","periode waarin fabrieken en machines belangrijk werden (vanaf de 19e eeuw)"],
+ ["l1","begrip","mythevorming","een verkeerd of overdreven beeld van het verleden"],
+ ["l1","begrip","historische mythe","hardnekkig, vereenvoudigd idee over het verleden (bv. de ‘donkere’ middeleeuwen)"],
+ ["l1","begrip","vroege middeleeuwen","ca. 4e – 10e eeuw: Franken en Vikingen"],
+ ["l1","begrip","hoge middeleeuwen","ca. 10e – 13e eeuw: kastelen en steden"],
+ ["l1","begrip","late middeleeuwen","ca. 13e – 15e eeuw"],
+ ["l1","datum","ca. 1200","van Oudnederlands naar Middelnederlands"],
+ ["l1","datum","1962","België legt de taalgrens vast"],
+ ["l2","begrip","grondbezit","het bezitten van grond: de basis van macht in een landbouwsamenleving"],
+ ["l2","begrip","standenmaatschappij","samenleving waarin iedereen tot een stand behoort (clerus, adel, derde stand)"],
+ ["l2","begrip","stand","groep mensen met dezelfde wettelijke plaats in de samenleving, meestal door geboorte"],
+ ["l2","begrip","identiteit","het beeld dat iemand van zichzelf heeft"],
+ ["l2","begrip","groepsidentiteit","het gevoel dat je bij een groep hoort"],
+ ["l2","begrip","clerus / geestelijken","mensen die werken voor de Kerk; ze bidden"],
+ ["l2","begrip","paus","hoofd van de katholieke Kerk: hoogste geestelijke macht"],
+ ["l2","begrip","adel","stand van edelen die bestuurden, beschermden en oorlog voerden; ze strijden"],
+ ["l2","begrip","derde stand","iedereen buiten clerus en adel (ca. 90%): boeren, handelaars, ambachtslui; ze werken"],
+ ["l2","begrip","hoge clerus","de leiders van de Kerk: bisschoppen, abten"],
+ ["l2","begrip","lage clerus","de gewone geestelijken: monniken, dorpspastoors"],
+ ["l2","begrip","monnik","geestelijke die in een klooster leeft"],
+ ["l2","begrip","pastoor","priester van een parochie"],
+ ["l2","begrip","zielenheil","het redden van de ziel, zodat je in de hemel komt"],
+ ["l2","begrip","tiend","kerkbelasting: een tiende van de oogst"],
+ ["l2","begrip","horigen","halfvrije boeren die gebonden zijn aan de grond van hun heer"],
+ ["l2","begrip","cijns","deel van de oogst dat een horige aan de heer geeft"],
+ ["l2","begrip","lijfeigenen","onvrije boeren met nog minder vrijheid dan horigen"],
+ ["l2","begrip","sociale mobiliteit","veranderen van plaats in de samenleving (bv. een boer wordt priester)"],
+ ["l2","datum","ca. 900 – 1789","de standenmaatschappij (ongeveer 900 jaar)"],
+ ["l3","begrip","Frankische rijk","het rijk van de Franken, bv. van Karel de Grote"],
+ ["l3","begrip","feodale stelsel / leenstelsel","koning geeft grond aan edelen in ruil voor trouw en hulp: een contract"],
+ ["l3","begrip","leenheer","iemand die een leen geeft (bv. de koning)"],
+ ["l3","begrip","leenman / vazal","edelman die een leen krijgt en trouw zweert"],
+ ["l3","begrip","leen (feodum)","wat een vazal van zijn leenheer krijgt: meestal grond, soms een ambt of geld"],
+ ["l3","begrip","wederkerigheid","allebei hebben rechten en plichten tegenover elkaar"],
+ ["l3","begrip","kroonvazal","leenman die zijn leen rechtstreeks van de koning krijgt"],
+ ["l3","begrip","achtervazal","leenman van een leenman"],
+ ["l3","begrip","opperleenheer","de vorst bovenaan de feodale piramide"],
+ ["l3","begrip","erfelijk","doorgegeven van ouders op kinderen"],
+ ["l3","begrip","graafschap","gebied bestuurd door een graaf (bv. Vlaanderen)"],
+ ["l3","begrip","hertogdom","gebied bestuurd door een hertog (bv. Brabant)"],
+ ["l3","begrip","kroondomein","gebied dat de koning zelf bestuurt en niet in leen geeft"],
+ ["l3","begrip","decentralisatie","de macht wordt verdeeld over meerdere personen"],
+ ["l3","begrip","feodale chaos","toestand rond 1000 zonder leiding, met veel geweld"],
+ ["l3","begrip","erfdochter","enige dochter zonder broers, die het bezit erft"],
+ ["l3","begrip","huwelijkspolitiek","trouwen om gebieden of titels te krijgen"],
+ ["l3","begrip","wapenschild / blazoen","persoonlijk teken om een ridder of familie te herkennen"],
+ ["l3","persoon","Karel de Grote","Frankische koning en keizer; bestuurde zijn grote rijk met graven, hertogen en zendgraven"],
+ ["l3","persoon","Capetingers","Franse koningsfamilie die stap voor stap meer macht kreeg"],
+ ["l3","persoon","Hugo Capet","eerste Capetinger; zijn kroondomein was alleen Île-de-France"],
+ ["l3","persoon","Karel de Kale","Frankische koning die de lenen erfelijk maakte"],
+ ["l3","datum","843","Verdrag van Verdun: het Frankische Rijk wordt verdeeld onder de erfgenamen van Karel de Grote"],
+ ["l3","datum","877","Karel de Kale maakt de lenen erfelijk"],
+ ["l3","datum","1288","Slag bij Woeringen: voorbeeld van decentralisatie"]
+],
+sorteer:[
+ {id:"h4-s-l1-taal",les:"l1",titel:"Germaans of Romaans?",opdracht:"Is het een Germaanse of een Romaanse taal of plaatsnaam?",
+  kolommen:["Germaans","Romaans"],
+  items:[["Nederlands",0],["Duits",0],["Engels",0],["Evergem (op -gem)",0],["Herzele (op -zele)",0],["Frans",1],["Italiaans",1],["Spaans",1],["Talen die uit het Latijn ontstaan",1]]},
+ {id:"h4-s-l1-beeld",les:"l1",titel:"Het beeld van de middeleeuwen",opdracht:"In welke periode keek men zo naar de middeleeuwen?",
+  kolommen:["Vroegmoderne tijd","19e eeuw","Vandaag"],
+  items:[["Een donkere tijd",0],["Barbaarsheid, cultureel dieptepunt",0],["Een ‘tussenperiode’ na de mooie oudheid",0],["Ridderlijkheid en trouw",1],["Romantisch beeld",1],["Reactie op de industrialisatie",1],["Genuanceerd: niet donker, niet ideaal",2],["Spectaculaire onderwerpen krijgen veel aandacht",2]]},
+ {id:"h4-s-l2-standen",les:"l2",titel:"Clerus, adel of derde stand?",opdracht:"Bij welke stand hoort het?",
+  kolommen:["Clerus (bidt)","Adel (strijdt)","Derde stand (werkt)"],
+  items:[["Bisschop",0],["Abt",0],["Monnik",0],["Dorpspastoor",0],["Hertog",1],["Graaf",1],["Ridder",1],["Boer",2],["Ambachtsman",2],["Handelaar",2],["Horige",2]]},
+ {id:"h4-s-l2-hooglaag",les:"l2",titel:"Hoge of lage clerus?",opdracht:"Hoort deze geestelijke bij de hoge of de lage clerus?",
+  kolommen:["Hoge clerus","Lage clerus"],
+  items:[["Bisschop",0],["Abt",0],["Paus",0],["Monnik",1],["Dorpspastoor",1],["Gewone priester van een parochie",1]]},
+ {id:"h4-s-l2-voorrecht",les:"l2",titel:"Voorrechten of plichten?",opdracht:"Is het een voorrecht van clerus en adel of een plicht van de derde stand?",
+  kolommen:["Voorrecht clerus/adel","Plicht derde stand"],
+  items:[["Geen belastingen betalen",0],["Veel grond bezitten",0],["Eigen rechtbank",0],["De tiend ontvangen (clerus)",0],["Belasting betalen",1],["Karweien doen voor de heer",1],["Cijns geven aan de heer",1],["De tiend betalen",1]]},
+ {id:"h4-s-l3-wederk",les:"l3",titel:"Wat geeft wie?",opdracht:"Wederkerigheid: wat geeft de leenheer en wat geeft de leenman?",
+  kolommen:["De leenheer geeft","De leenman geeft"],
+  items:[["Een leen (grond, ambt of geld)",0],["Bescherming",0],["Trouw",1],["Militaire dienst in oorlogstijd",1],["Raad als het gevraagd wordt",1],["Losgeld als de leenheer gevangen wordt",1]]},
+ {id:"h4-s-l3-erfelijk",les:"l3",titel:"Erfelijke lenen: korte of lange termijn?",opdracht:"Karel de Kale maakte de lenen erfelijk. Was dit een gevolg op korte of op lange termijn?",
+  kolommen:["Korte termijn","Lange termijn"],
+  items:[["Vazallen zijn weer gemotiveerd om te vechten",0],["De grenzen worden beter verdedigd",0],["Het leen blijft in de familie, wordt ‘eigendom’",1],["De koning heeft er geen zeggenschap meer over",1],["De koning kan niemand anders meer belonen",1],["Decentralisatie: de koning verliest macht",1]]},
+ {id:"h4-s-l3-heelu",les:"l3",titel:"Van Heelu of Villani?",opdracht:"Twee kronieken over de Slag bij Woeringen. Over welke gaat het?",
+  kolommen:["Jan van Heelu","Giovanni Villani"],
+  items:[["Kort na 1288 geschreven",0],["Gebaseerd op ooggetuigen",0],["Primair historisch werk",0],["Te positief over Brabant",0],["Vroege 14e eeuw geschreven",1],["Florentijn zonder band met de partijen",1],["Secundair historisch werk",1],["Neutraal, maar geen ooggetuigen",1]]},
+ {id:"h4-s-mix-domein",les:"mix",titel:"Welk domein?",opdracht:"Bij welk domein hoort dit onderwerp van H4?",
+  kolommen:["Politiek","Sociaal","Cultureel"],
+  items:[["Het leenstelsel",0],["Decentralisatie",0],["De Slag bij Woeringen",0],["De standenmaatschappij",1],["Horigen en lijfeigenen",1],["Sociale mobiliteit",1],["Het beeld van de middeleeuwen",2],["De taalgrens",2],["Mythevorming in films en games",2]]}
+],
+volgorde:[
+ {id:"h4-v-piramide",les:"l3",titel:"De feodale piramide",opdracht:"Van boven naar onder.",
+  items:["Vorst (opperleenheer)","Kroonvazallen","Achtervazallen","Achter-achtervazallen","Landbouwbevolking (geen vazallen)"]},
+ {id:"h4-v-decentr",les:"l3",titel:"Hoe de koning macht verloor",opdracht:"Zet de oorzaak-gevolgketen in de juiste volgorde.",
+  items:["Invallen en erfgenamen van Karel de Grote die vechten","Vazallen willen niet meer in het leger","Karel de Kale maakt de lenen erfelijk","Het leen blijft in de familie en wordt ‘eigendom’","De koning kan niemand meer belonen met dat leen","Decentralisatie: de koning verliest macht"],
+  jaren:["9e eeuw","","877","","",""]},
+ {id:"h4-v-taal",les:"l1",titel:"Van Germaans naar Middelnederlands",opdracht:"Hoe ontstond onze taal?",
+  items:["Germaanse talen vervangen het Latijn en het Keltisch","West-Germaans","Oudnederlands","Middelnederlands"],
+  jaren:["","","","ca. 1200"]},
+ {id:"h4-v-tijd",les:"mix",titel:"Tijdlijn H4",opdracht:"Zet van vroegst naar laatst.",
+  items:["Germaanse koninkrijken ontstaan","Verdrag van Verdun","Lenen worden erfelijk","Begin van de standenmaatschappij","‘Feodale chaos’","Slag bij Woeringen","Einde van de standenmaatschappij"],
+  jaren:["5e eeuw","843","877","ca. 900","ca. 1000","1288","1789"]},
+ {id:"h4-v-standen",les:"l2",titel:"Hoe de standen ontstonden",opdracht:"Zet in de juiste volgorde.",
+  items:["Onveilige tijden met rondtrekkende krijgersbendes","Frankische krijgers bieden boeren bescherming","Boeren werken in ruil voor die bescherming","Krijgers worden de adel, boeren de derde stand"]}
+],
+verbind:[
+ {id:"h4-c-l1-begr",les:"l1",titel:"Begrippen van les 1",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["versmelting","Germaans + Romeins + christelijk samen"],["taalgrens","grens tussen twee taalgebieden"],["toponiem","een plaatsnaam"],["taaleiland","andere taal dan de omgeving"],["Gallo-Romeinen","Romeinse bevolking van Gallië"],["historische mythe","hardnekkig, te simpel idee over het verleden"]]},
+ {id:"h4-c-l2-begr",les:"l2",titel:"Begrippen van les 2",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["stand","wettelijke plaats, meestal door geboorte"],["tiend","een tiende van de oogst voor de Kerk"],["cijns","deel van de oogst voor de heer"],["zielenheil","je ziel redden, naar de hemel"],["groepsidentiteit","gevoel bij een groep te horen"],["sociale mobiliteit","van plaats veranderen in de samenleving"]]},
+ {id:"h4-c-l2-boeren",les:"l2",titel:"Boeren en macht",opdracht:"Verbind elk woord met de juiste uitleg.",
+  paren:[["horigen","halfvrij, gebonden aan de grond"],["lijfeigenen","onvrij, nog minder vrijheid"],["paus","hoogste geestelijke macht"],["grondbezit","basis van macht en rijkdom"],["derde stand","ca. 90% van de mensen"]]},
+ {id:"h4-c-l3-leen",les:"l3",titel:"Het leenstelsel",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["leenheer","geeft een leen"],["leenman / vazal","krijgt een leen en zweert trouw"],["leen (feodum)","meestal grond"],["kroonvazal","krijgt zijn leen van de koning"],["achtervazal","leenman van een leenman"],["wederkerigheid","allebei rechten en plichten"],["kroondomein","gebied dat de koning zelf bestuurt"]]},
+ {id:"h4-c-l3-macht",les:"l3",titel:"Macht en erfenis",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["decentralisatie","macht verdeeld over veel personen"],["feodale chaos","rond 1000: geen leiding, veel geweld"],["erfdochter","enige dochter zonder broers"],["huwelijkspolitiek","trouwen voor gebied of titels"],["wapenschild","teken om een familie te herkennen"],["Capetingers","Franse koningsfamilie"]]},
+ {id:"h4-c-l3-gebied",les:"l3",titel:"Gebieden",opdracht:"Verbind elk gebied met een voorbeeld.",
+  paren:[["graafschap","Vlaanderen"],["hertogdom","Brabant"],["kroondomein van Hugo Capet","Île-de-France"],["Kroon-Vlaanderen","leen van de Franse koning"],["Rijks-Vlaanderen","leen van de keizer"]]}
+],
+mc:[
+ ["l1","Uit welke drie invloeden ontstond de middeleeuwse samenleving?",["Germaans, Romeins en christelijk","Viking, Arabisch en Byzantijns","Grieks, Egyptisch en Romeins","Frans, Duits en Nederlands"],0,"Die versmelting is de basis van onze samenleving."],
+ ["l1","Welke rol kregen bisschoppen en abten bij de koning?",["Ze werden raadgevers van de koning","Ze werden legeraanvoerders","Ze werden horigen","Ze mochten de koning kiezen"],0,"Ze konden lezen en schrijven en hielpen bij het bestuur."],
+ ["l1","Plaatsnamen op -gem en -zele zijn …",["Germaans","Romaans","Latijn","Keltisch"],0,"Bv. Evergem, Wevelgem, Herzele, Zele."],
+ ["l1","Frans is een Germaanse taal.",["Waar","Niet waar"],1,"Frans is een Romaanse taal: ontstaan uit het Latijn."],
+ ["l1","In welk jaar legde België de taalgrens vast?",["1962","1288","843","1789"],0,"Daarvoor schoof de taalgrens nog op naar het noorden."],
+ ["l1","Hoe zag men de middeleeuwen in de vroegmoderne tijd?",["Als een donkere, barbaarse tijd","Als een romantische tijd vol ridders","Als de beste periode ooit","Men kende de middeleeuwen niet"],0,"Men bewonderde de klassieke oudheid; de middeleeuwen leken een ‘tussenperiode’."],
+ ["l1","Waarom kregen de middeleeuwen in de 19e eeuw een romantisch beeld?",["Als reactie op de snelle industrialisatie","Omdat men net de pest had gehad","Omdat de Vikingen terugkwamen","Omdat de paus het beval"],0,"Fabrieken en machines veranderden alles; men verlangde naar ridderlijkheid en orde."],
+ ["l1","De ‘donkere middeleeuwen’ is een voorbeeld van een historische mythe.",["Waar","Niet waar"],0,"Er was ook handel, kunst, wetenschap en stadsleven."],
+ ["l1","Hoe heten de drie delen van de middeleeuwen?",["Vroege, hoge en late middeleeuwen","Oude, nieuwe en nieuwste middeleeuwen","Eerste, tweede en derde middeleeuwen","Germaanse, Frankische en Vikingmiddeleeuwen"],0,"Vroeg ca. 4e–10e eeuw, hoog ca. 10e–13e, laat ca. 13e–15e."],
+ ["l2","Wat bepaalde vooral de grote sociale verschillen in de middeleeuwen?",["Grondbezit","Geld op de bank","Schooldiploma's","Waar je woonde in de stad"],0,"In een landbouwsamenleving was grond de basis van macht."],
+ ["l2","Hoe kwam je meestal in een stand terecht?",["Door je geboorte","Door een examen","Door verkiezingen","Door te verhuizen"],0,"Een stand is wettelijk bepaald, meestal door geboorte."],
+ ["l2","Welke stand ‘bidt’ volgens bisschop Adalbero?",["De clerus","De adel","De derde stand","De koning"],0,"Clerus bidt, adel strijdt, derde stand werkt."],
+ ["l2","Hoe groot was de derde stand ongeveer?",["Ongeveer 90%","Ongeveer 10%","Ongeveer 50%","Ongeveer 1%"],0,"Boeren, ambachtslui en handelaars."],
+ ["l2","Welke stand betaalde belastingen?",["De derde stand","De clerus","De adel","Niemand"],0,"Clerus en adel hadden voorrechten: geen belastingen."],
+ ["l2","Wat is het verschil tussen horigen en lijfeigenen?",["Lijfeigenen hadden nog minder vrijheid dan horigen","Horigen waren rijker dan de adel","Lijfeigenen waren geestelijken","Er is geen verschil"],0,"Horigen zijn halfvrij en gebonden aan de grond; lijfeigenen zijn onvrij."],
+ ["l2","Wat is de tiend?",["Een kerkbelasting: een tiende van de oogst","Een belasting van tien munten","De tiende zoon van een edelman","Een feest na tien jaar"],0,"Bedoeld voor geestelijken, armen en kerken."],
+ ["l2","Hoe lang bestond de standenmaatschappij ongeveer?",["Ongeveer 900 jaar (ca. 900 – 1789)","Ongeveer 90 jaar","Ongeveer 9 jaar","Ze bestaat nog altijd"],0,"Ze eindigde met de Franse Revolutie (1789)."],
+ ["l2","Een boer die priester wordt, is een voorbeeld van …",["sociale mobiliteit","decentralisatie","versmelting","huwelijkspolitiek"],0,"Van plaats veranderen in de samenleving: dat was zeldzaam."],
+ ["l2","Vandaag leven we nog in een standenmaatschappij.",["Waar","Niet waar"],1,"Iedereen is gelijk voor de wet, al zijn er nog sociale verschillen."],
+ ["l2","Bisschop Adalbero vindt de drie standen een goede orde. Waarom moet je kritisch zijn?",["Hij is zelf bisschop en verdedigt dus de orde","Hij leefde in de 20e eeuw","Hij was een Viking","Hij kon niet schrijven"],0,"Standplaatsgebondenheid: zijn eigen stand heeft er voordeel bij."],
+ ["l3","Waarom ontstond het leenstelsel?",["Het rijk was te groot om alleen te besturen","De koning wilde rusten","De paus beval het","De boeren vroegen erom"],0,"De koning verdeelde het rijk onder edelen die hem vertegenwoordigden."],
+ ["l3","Wat geeft de leenman aan zijn leenheer?",["Trouw en militaire dienst","Een leen en bescherming","Alleen geld","Niets"],0,"De leenheer geeft het leen en bescherming: wederkerigheid."],
+ ["l3","Horige boeren zaten ook in het feodale contract.",["Waar","Niet waar"],1,"Het leencontract is een contract tussen vrije mensen."],
+ ["l3","Wie staat bovenaan de feodale piramide?",["De vorst (opperleenheer)","De paus","De kroonvazal","De boer"],0,"Daaronder kroonvazallen, achtervazallen, enz."],
+ ["l3","Wat is een kroonvazal?",["Een leenman die zijn leen rechtstreeks van de koning krijgt","Een koning met een kroon","Een boer op het kroondomein","Een leenman van een leenman"],0,"Een leenman van een leenman is een achtervazal."],
+ ["l3","Waarom maakte Karel de Kale de lenen erfelijk?",["Om zijn vazallen te motiveren om te vechten","Om zelf meer grond te krijgen","Omdat de paus dat wilde","Om de boeren vrij te maken"],0,"Op korte termijn werkte het, op lange termijn verloor de koning macht."],
+ ["l3","Wat betekent decentralisatie?",["De macht wordt verdeeld over meerdere personen","Alle macht ligt bij de koning","De hoofdstad verhuist","Het rijk wordt groter"],0,"Het tegenovergestelde van een centralistisch rijk zoals dat van Karel de Grote."],
+ ["l3","Wat was het kroondomein van Hugo Capet?",["Alleen Île-de-France","Heel Frankrijk","Het Heilig Roomse Rijk","Vlaanderen en Brabant"],0,"Hij had weinig rechtstreekse macht en was afhankelijk van sterke leenmannen."],
+ ["l3","Waarom is de Slag bij Woeringen (1288) een voorbeeld van decentralisatie?",["Leenmannen vochten zelf oorlog en de koning had geen controle","De koning won de slag","Er vochten alleen boeren","Het was een slag tegen de Vikingen"],0,"Alle partijen waren leenmannen van de koning van het Heilig Roomse Rijk."],
+ ["l3","Wat is een erfdochter?",["Een enige dochter zonder broers, die het bezit erft","Een dochter die niets erft","De oudste dochter van een boer","Een non in een klooster"],0,"Daarom was trouwen met een erfdochter interessant: huwelijkspolitiek."],
+ ["l3","De graaf van Vlaanderen had maar één leenheer.",["Waar","Niet waar"],1,"Hij was leenman van de Franse koning (Kroon-Vlaanderen) én van de keizer (Rijks-Vlaanderen)."],
+ ["l3","Jan van Heelu was een ooggetuige-kroniekschrijver. Wat is het nadeel van zijn kroniek?",["Hij is te positief over Brabant","Hij schreef 300 jaar later","Hij was een Viking","Hij schreef niets over de slag"],0,"Hij schreef waarschijnlijk in opdracht van de hertog van Brabant."]
+],
+gaten:[
+ {id:"h4-g-l1",les:"l1",titel:"Een nieuwe samenleving",
+  tekst:"De middeleeuwse samenleving ontstond uit een {versmelting} van drie invloeden: Germaans, Romeins en {christelijk}. Plaatsnamen op -gem zijn {Germaans}. Frans is een {Romaanse} taal. In België ligt de {taalgrens}, vastgelegd in {1962}. In de 19e eeuw kregen de middeleeuwen een {romantisch} beeld, als reactie op de {industrialisatie}.",
+  extra:["leenstelsel","1288","Vikingen"]},
+ {id:"h4-g-l2",les:"l2",titel:"De standen",
+  tekst:"Macht kwam vooral van {grondbezit}. De samenleving was verdeeld in drie {standen}. De {clerus} bidt, de {adel} strijdt en de {derde stand} werkt. De derde stand betaalde aan de Kerk de {tiend}. {Horigen} waren halfvrije boeren. Van stand veranderen heet sociale {mobiliteit}.",
+  extra:["leenheer","kroondomein","taalgrens"]},
+ {id:"h4-g-l3",les:"l3",titel:"Het leenstelsel",
+  tekst:"De koning geeft als {leenheer} een leen aan een {vazal}. Die zweert {trouw} en belooft militaire dienst. Dat heet {wederkerigheid}. Het gebied dat de koning zelf bestuurt, is het {kroondomein}. Karel de Kale maakte de lenen {erfelijk}. Daardoor verloor de koning macht: {decentralisatie}. Een voorbeeld is de Slag bij {Woeringen} in 1288.",
+  extra:["tiend","clerus","Verdun"]}
+]
+},
+{
+id:"h5",
+titel:"H5 – Het leven in de middeleeuwen",
+lessen:[
+  {id:"l2", kort:"Les 2 · Christianisering"},
+  {id:"l4", kort:"Les 4 · Mensen in de marge"}
+],
+kaarten:[
+ ["l2","begrip","christianisering / kerstening","verspreiding van het christendom onder niet-christelijke groepen"],
+ ["l2","begrip","bekeren","iemand overtuigen om een ander geloof aan te nemen"],
+ ["l2","begrip","polytheïstisch","geloven in meerdere goden (bv. de Germanen met Wodan)"],
+ ["l2","begrip","monotheïstisch","geloven in één God (christenen, joden en moslims)"],
+ ["l2","begrip","missionaris","iemand die rondreist om zijn geloof te verspreiden (bv. Sint-Amandus)"],
+ ["l2","begrip","heiden","iemand die geen christen is (zo noemden christenen de Germaanse gelovigen)"],
+ ["l2","begrip","zendingsopdracht","de opdracht om anderen te bekeren tot het christendom"],
+ ["l2","begrip","abdij","groot klooster geleid door een abt of abdis (bv. de Sint-Baafsabdij)"],
+ ["l2","begrip","heilige","persoon die de Kerk vereert als voorbeeldige gelovige die mirakels zou hebben gedaan"],
+ ["l2","begrip","relikwie","overblijfsel van een heilige dat vereerd wordt (bv. de schedel van Dagobert II)"],
+ ["l2","begrip","parochie","gebied rond een plaatselijke kerk"],
+ ["l2","begrip","religieuze mengcultuur","mengeling van christelijke en heidense gebruiken (bv. lentefeest ➜ Pasen)"],
+ ["l2","begrip","mythevorming","een echte persoon krijgt door verhalen een bijna legendarische status (bv. Sint-Nicolaas)"],
+ ["l2","begrip","identiteit","wie je bent; gevormd door je tijd en omgeving"],
+ ["l2","begrip","standplaatsgebondenheid","je bekijkt de wereld vanuit je eigen tijd en omgeving"],
+ ["l2","persoon","Clovis","belangrijkste Merovingische koning; liet zich dopen en hielp zo het christendom verspreiden"],
+ ["l2","persoon","Sint-Amandus","missionaris die in de 7e eeuw het christendom verspreidde rond Gent"],
+ ["l2","persoon","Sint-Nicolaas","bisschop van Myra (3e–4e eeuw), bekend om zijn vrijgevigheid; voorbeeld van mythevorming"],
+ ["l2","persoon","Dagobert I","Frankische koning die abdijen stichtte en Amandus steunde"],
+ ["l2","persoon","Dagobert II","Merovingische koning, heilig verklaard; zijn schedel is een relikwie"],
+ ["l2","datum","7e eeuw","christianisering van onze regio: Sint-Amandus in Gent"],
+ ["l2","datum","3e – 4e eeuw","Sint-Nicolaas leeft als bisschop in Myra"],
+ ["l4","begrip","mensen in de marge / marginaal","mensen die aan de rand van de samenleving leven en moeilijk kunnen meedoen"],
+ ["l4","begrip","discriminatie","mensen ongelijk of oneerlijk behandelen omdat ze anders zijn"],
+ ["l4","begrip","inclusie","mensen laten deelnemen aan de samenleving of groep"],
+ ["l4","begrip","segregatie","mensen of groepen gescheiden houden of uitsluiten"],
+ ["l4","begrip","solidariteit","elkaar helpen en ondersteunen"],
+ ["l4","begrip","gelijkwaardigheid","alle mensen zijn evenveel waard (≠ gelijk behandeld worden)"],
+ ["l4","begrip","diversiteit","een groep met mensen met verschillende achtergronden"],
+ ["l4","begrip","zeven werken van barmhartigheid","christelijke opdracht om te zorgen voor wie het moeilijk heeft"],
+ ["l4","begrip","armentafel","organisatie in de parochie die eten en kleren uitdeelde aan armen (vanaf de 12e eeuw)"],
+ ["l4","begrip","bedelorde","religieuze gemeenschap die van giften leeft en armen helpt"],
+ ["l4","begrip","begijnhof","woonplaats van begijnen, die samenleefden zonder kloostergeloften"],
+ ["l4","begrip","klooster","gemeenschap waar monniken of nonnen samenleven volgens religieuze regels"],
+ ["l4","begrip","lepra / melaatsheid","besmettelijke ziekte met vlekken en misvormingen; zieken werden uitgesloten"],
+ ["l4","begrip","patriarchale samenleving","samenleving waarin de man meer macht en rechten heeft dan de vrouw"],
+ ["l4","begrip","huisnijverheid","thuis producten maken (brouwen, bakken, spinnen)"],
+ ["l4","begrip","huwelijkspolitiek","huwelijken gebruiken om macht of gebieden te krijgen"],
+ ["l4","begrip","erfdochter","dochter zonder broers die alle bezittingen van haar vader erft"],
+ ["l4","begrip","regentes","vrouw die bestuurt in plaats van haar man of zoon"],
+ ["l4","begrip","zoogster","oppas voor de kinderen van rijke families"],
+ ["l4","begrip","manosphere","online beweging van influencers die zeggen dat mannen dominant moeten zijn"],
+ ["l4","begrip","kinderrechten","rechten die kinderen beschermen en kansen geven"],
+ ["l4","persoon","Eleonora van Aquitanië","erfde Aquitanië, werd koningin van Frankrijk en van Engeland: een uitzondering"],
+ ["l4","datum","1122 – 1204","Eleonora van Aquitanië"],
+ ["l4","datum","1992","het Kinderrechtenverdrag geldt in België"],
+ ["l4","datum","vanaf de 12e eeuw","armentafels in de parochies"]
+],
+sorteer:[
+ {id:"h5-s-l2-goden",les:"l2",titel:"Eén of meerdere goden?",opdracht:"Polytheïstisch (meerdere goden) of monotheïstisch (één God)?",
+  kolommen:["Polytheïstisch","Monotheïstisch"],
+  items:[["De Germanen",0],["Geloof in Wodan en Donar",0],["De Romeinen voor het christendom",0],["De Vikingen",0],["Christenen",1],["Joden",1],["Moslims",1]]},
+ {id:"h5-s-l2-verspreid",les:"l2",titel:"Wie hielp het geloof verspreiden?",opdracht:"Was het een missionaris of een koning?",
+  kolommen:["Missionaris","Koning"],
+  items:[["Sint-Amandus",0],["Reist rond om heidenen te bekeren",0],["Wordt in Gent in de rivier gegooid",0],["Clovis",1],["Dagobert I",1],["Laat zich dopen voor eenheid in zijn rijk",1],["Sticht abdijen",1]]},
+ {id:"h5-s-l4-zorg",les:"l4",titel:"Zorg of uitsluiting?",opdracht:"Het christelijke geloof zorgde voor een dubbel beeld. Hoort dit bij zorg of bij uitsluiting?",
+  kolommen:["Zorg","Uitsluiting"],
+  items:[["De zeven werken van barmhartigheid",0],["Monniken verzorgen een melaatse",0],["Armentafels delen eten uit",0],["Bedelordes helpen armen",0],["Ziekte is een ‘straf van God’",1],["Mensen met een beperking zijn ‘bezeten’",1],["Melaatsen mogen niet in de kerk of op de markt",1],["Een verplicht herkenningsteken dragen",1]]},
+ {id:"h5-s-l4-inclusie",les:"l4",titel:"Inclusie of segregatie?",opdracht:"Laat je mensen meedoen (inclusie) of houd je ze apart (segregatie)?",
+  kolommen:["Inclusie","Segregatie"],
+  items:[["Een nieuwe leerling opnemen in je groepswerk",0],["Een aangepaste ingang voor een rolstoel",0],["Iedereen mag meespelen",0],["Iemand bewust uit de groepschat houden",1],["Melaatsen buiten de stad laten wonen",1],["Een aparte klas voor één groep kinderen",1]]},
+ {id:"h5-s-l4-kind",les:"l4",titel:"Arm of rijk kind?",opdracht:"Hoe groeide een kind op in de middeleeuwen?",
+  kolommen:["Arm kind","Rijk kind"],
+  items:[["Werkt al jong mee op het veld",0],["Gaat niet naar school",0],["Helpt bij het vee",0],["Heeft een zoogster als oppas",1],["Mag langer spelen",1],["Krijgt een privéleraar",1],["Gaat naar de abdijschool",1]]},
+ {id:"h5-s-l4-vrouw",les:"l4",titel:"Platteland of stad?",opdracht:"Wat deed een vrouw op het platteland en wat deed ze extra in de stad?",
+  kolommen:["Platteland","Stad (extra)"],
+  items:[["Het vee verzorgen",0],["Helpen bij de oogst",0],["Spinnen met het spinrokken",0],["Helpen in het ambacht van haar man",1],["Helpen in de winkel",1],["Helpen in de herberg",1]]},
+ {id:"h5-s-mix-continu",les:"mix",titel:"Toen of vandaag?",opdracht:"Past dit bij de middeleeuwen of bij vandaag?",
+  kolommen:["Middeleeuwen","Vandaag"],
+  items:[["Patriarchale samenleving: de man beslist",0],["Arme kinderen gaan niet naar school",0],["Ziekte zien als straf van God",0],["Het geloof bepaalt het hele leven",0],["Kinderrechtenverdrag: recht op onderwijs",1],["Gelijkwaardigheid van mannen en vrouwen in de wet",1],["Inclusie als waarde in een democratie",1]]}
+],
+volgorde:[
+ {id:"h5-v-nicolaas",les:"l2",titel:"De Sint-Nicolaastraditie",opdracht:"Hoe veranderde de traditie? Zet van vroeg naar laat.",
+  items:["Nicolaas leeft als bisschop in Myra","Hij wordt vereerd als heilige","Schoen zetten voor de armen","Sint-Nicolaas wordt een kinderfeest","Er komt een boeman bij","Zwarte Piet verschijnt"],
+  jaren:["3e–4e eeuw","6e eeuw","15e eeuw","17e eeuw","18e eeuw","19e eeuw"]},
+ {id:"h5-v-verspreid",les:"l2",titel:"Hoe het geloof zich verspreidde",opdracht:"Zet in de juiste volgorde.",
+  items:["Christenen voelen een zendingsopdracht","Missionarissen trekken rond en bekeren heidenen","Er komen kloosters en abdijen","Het geloof verspreidt zich door de Germaanse koninkrijken"]},
+ {id:"h5-v-armen",les:"l4",titel:"Armenhulp door de tijd",opdracht:"Wie hielp de armen? Zet van vroeg naar laat.",
+  items:["Jezus leefde arm: zorg voor armen wordt een christelijke opdracht","Abdijen en kloosters helpen armen","Armentafels in de parochies","Bedelordes en begijnhoven in de steden"],
+  jaren:["","vroege middeleeuwen","vanaf de 12e eeuw","late middeleeuwen"]},
+ {id:"h5-v-tijd",les:"mix",titel:"Tijdlijn H5",opdracht:"Zet van vroegst naar laatst.",
+  items:["Sint-Nicolaas leeft in Myra","Clovis laat zich dopen","Sint-Amandus in Gent","Armentafels in de parochies","Eleonora van Aquitanië","Kinderrechtenverdrag in België"],
+  jaren:["3e–4e eeuw","rond 500","7e eeuw","12e eeuw","1122–1204","1992"]}
+],
+verbind:[
+ {id:"h5-c-l2-feest",les:"l2",titel:"Oude en nieuwe feesten",opdracht:"Welk christelijk feest kwam in de plaats van het oude feest?",
+  paren:[["winterzonnewende","Kerstmis"],["lentefeest","Pasen"],["feest voor de doden","Allerzielen"],["zomerzonnewende","Sint-Jansdag"]]},
+ {id:"h5-c-l2-begr",les:"l2",titel:"Begrippen van les 2",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["zendingsopdracht","opdracht om anderen te bekeren"],["missionaris","reist rond om het geloof te verspreiden"],["heiden","iemand die geen christen is"],["relikwie","overblijfsel van een heilige"],["parochie","gebied rond een plaatselijke kerk"],["abdij","groot klooster met een abt of abdis"],["heilige","voorbeeldige gelovige met mirakels"]]},
+ {id:"h5-c-l2-pers",les:"l2",titel:"Wie is wie?",opdracht:"Verbind elke persoon met wat hij deed.",
+  paren:[["Sint-Amandus","bekeerde de streek rond Gent"],["Clovis","liet zich dopen"],["Dagobert I","stichtte abdijen, steunde Amandus"],["Dagobert II","zijn schedel is een relikwie"],["Sint-Nicolaas","vrijgevige bisschop van Myra"]]},
+ {id:"h5-c-l4-begr",les:"l4",titel:"Begrippen van les 4",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["marginaal","leeft aan de rand van de samenleving"],["discriminatie","oneerlijk behandelen omdat iemand anders is"],["solidariteit","elkaar helpen en steunen"],["gelijkwaardigheid","iedereen is evenveel waard"],["diversiteit","mensen met verschillende achtergronden"],["inclusie","iedereen laten meedoen"],["segregatie","mensen apart houden"]]},
+ {id:"h5-c-l4-hulp",les:"l4",titel:"Armenzorg",opdracht:"Verbind elk woord met de juiste uitleg.",
+  paren:[["armentafel","eten en kleren via de parochie"],["bedelorde","leeft van giften, helpt armen"],["begijnhof","begijnen wonen samen zonder geloften"],["klooster","monniken of nonnen leven samen"],["zeven werken van barmhartigheid","bv. hongerigen eten geven"]]},
+ {id:"h5-c-l4-vrouw",les:"l4",titel:"Vrouwen in de middeleeuwen",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["patriarchale samenleving","de man heeft meer macht"],["huisnijverheid","thuis brouwen, bakken, spinnen"],["huwelijkspolitiek","trouwen voor macht of gebied"],["erfdochter","dochter zonder broers die alles erft"],["regentes","bestuurt tot de zoon oud genoeg is"],["Eleonora van Aquitanië","koningin van Frankrijk én Engeland"]]}
+],
+mc:[
+ ["l2","De Germanen waren eerst …",["polytheïstisch","monotheïstisch"],0,"Ze geloofden in meerdere goden, zoals Wodan."],
+ ["l2","Wat is een zendingsopdracht?",["De opdracht om anderen te bekeren tot het christendom","Een brief naar de paus sturen","Een belasting voor de Kerk","Een opdracht om ridder te worden"],0,"Daarom trokken missionarissen rond."],
+ ["l2","Wat is een missionaris?",["Iemand die rondreist om zijn geloof te verspreiden","Een ridder die kastelen verovert","Een boer op een domein","Een koning die abdijen sticht"],0,"Bv. Sint-Amandus."],
+ ["l2","Waarom hielpen koningen het christendom te verspreiden?",["De Kerk hielp hen bij het bestuur en maakte hun macht sterker","Omdat de Vikingen het vroegen","Omdat ze anders geen belasting kregen","Omdat het verplicht was in de Lex Salica"],0,"Het christendom had ook een politieke rol (zie Clovis in H2)."],
+ ["l2","In welke eeuw werd onze regio gekerstend door Sint-Amandus?",["7e eeuw","3e eeuw","10e eeuw","13e eeuw"],0,"De 7e eeuw ligt tussen Clovis (rond 500) en Karel de Grote (800)."],
+ ["l2","Welke abdijen in Gent hebben met Sint-Amandus te maken?",["De Sint-Pietersabdij en de Sint-Baafsabdij","De Westminster Abbey","De abdij van Saint-Denis","De abdij van Lindisfarne"],0,"Rond die abdijen groeide de stad Gent."],
+ ["l2","Volgens de Vita Amandi ging het bekeren van Gent heel makkelijk.",["Waar","Niet waar"],1,"Amandus werd beledigd, geslagen en in de rivier gegooid."],
+ ["l2","Waarom is de Vita Amandi een eenzijdige bron?",["Ze werd geschreven door christenen om Amandus te prijzen","Ze werd door heidenen geschreven","Ze komt uit de 20e eeuw","Er staat niets in over Gent"],0,"De heidenen worden er ‘barbaars’ genoemd."],
+ ["l2","Wat betekent ‘Ganda’?",["Samenvloeiing","Grote stad","Heilige plaats","Kasteel"],0,"Gent ligt waar de Leie en de Schelde samenkomen."],
+ ["l2","Wat werkte het best om heidense gebruiken te laten verdwijnen?",["Oude feesten een christelijke betekenis geven","Alles streng verbieden","Iedereen wegsturen","Niets doen"],0,"Zo ontstond een religieuze mengcultuur."],
+ ["l2","Welk christelijk feest kwam in de plaats van het lentefeest?",["Pasen","Kerstmis","Allerzielen","Sint-Jansdag"],0,"Daarom zoek je met Pasen nog eieren."],
+ ["l2","Welk christelijk feest kwam in de plaats van de winterzonnewende?",["Kerstmis","Pasen","Sint-Jansdag","Allerzielen"],0,"Het licht keert terug: de geboorte van Jezus, ‘het licht’."],
+ ["l2","Wat is een relikwie?",["Een overblijfsel van een heilige dat vereerd wordt","Een oud kerkgebouw","Een christelijk feest","Een gebed"],0,"Bv. de schedel van Dagobert II."],
+ ["l2","Wat is een parochie?",["Het gebied rond een plaatselijke kerk","Een groot klooster","Een kerkbelasting","Een heilige"],0,"De parochiekerk was het middelpunt van het dorp."],
+ ["l2","Sint-Nicolaas heeft waarschijnlijk echt bestaan.",["Waar","Niet waar"],0,"Hij was bisschop van Myra; de wonderverhalen kwamen later: mythevorming."],
+ ["l2","Waarom is Sint-Nicolaas een voorbeeld van mythevorming?",["Een echte persoon kreeg door verhalen een bijna legendarische status","Hij heeft nooit bestaan","Hij schreef zelf mythes","Hij was een Germaanse god"],0,"Denk aan de verhalen met het getal 3."],
+ ["l2","Hoe bepaalde de Kerk het leven van de middeleeuwse mens?",["Klokken, zondagsrust, feestdagen, doop en huwelijk","Alleen op kerstdag","Helemaal niet","Alleen voor de adel"],0,"Het geloof bepaalde het jaar, de week, de dag en het leven."],
+ ["l4","Wie waren ‘mensen in de marge’?",["Mensen die niet beantwoorden aan de normen van de samenleving","Alleen koningen","Mensen die aan de kust woonden","Monniken"],0,"Bv. armen, zieken, mensen met een beperking en vreemdelingen."],
+ ["l4","Waarom spreken we van een ‘dubbel beeld’ bij mensen in de marge?",["Er was zowel zorg als uitsluiting, allebei vanuit het geloof","Er waren twee koningen","Ze leefden in twee steden","Ze hadden twee namen"],0,"Zorg vanuit de werken van barmhartigheid, uitsluiting vanuit angst."],
+ ["l4","Wat was de belangrijkste oorzaak van uitsluiting?",["Angst en weinig wetenschappelijke kennis","Te veel geld","Te veel scholen","De Vikingen"],0,"Ziekte werd bv. gezien als ‘straf van God’."],
+ ["l4","Wat zijn armentafels?",["Organisaties in de parochie die eten en kleren uitdeelden","Tafels in een kasteel","Een spel voor arme kinderen","Een belasting voor armen"],0,"Vanaf de 12e eeuw."],
+ ["l4","Bron A verbiedt melaatsen naar de kerk en de markt te gaan. Wat toont deze bron?",["Uitsluiting en discriminatie","Zorg en solidariteit","Huwelijkspolitiek","Mythevorming"],0,"Bron B (monniken verzorgen een melaatse) toont net zorg."],
+ ["l4","Gelijkwaardigheid betekent dat iedereen altijd precies hetzelfde behandeld wordt.",["Waar","Niet waar"],1,"Evenveel waard ≠ gelijk behandeld: wie een rolstoel heeft, krijgt een aangepaste ingang."],
+ ["l4","Wat is een patriarchale samenleving?",["Een samenleving waarin de man meer macht en rechten heeft","Een samenleving zonder koning","Een samenleving van priesters","Een samenleving waarin iedereen gelijk is"],0,"De middeleeuwen waren een patriarchale samenleving."],
+ ["l4","Wat was het symbool van de boerin?",["Het spinrokken","Het zwaard","De kroon","De ploeg"],0,"Om wol en vlas te spinnen: huisnijverheid."],
+ ["l4","Wat is een erfdochter?",["Een dochter zonder broers die alles erft","Een dochter die niets erft","Een dochter die non wordt","Een dochter van een boer"],0,"Wie met haar trouwde, kreeg al die gebieden: huwelijkspolitiek."],
+ ["l4","Eleonora van Aquitanië bewijst dat alle vrouwen in de middeleeuwen veel macht hadden.",["Waar","Niet waar"],1,"Ze was een uitzondering. Van één rijke vrouw mag je niet besluiten hoe alle vrouwen leefden."],
+ ["l4","Waarvan werd Eleonora van Aquitanië koningin?",["Van Frankrijk en van Engeland","Van Vlaanderen","Van het Heilig Roomse Rijk","Van Denemarken"],0,"Door haar huwelijken: huwelijkspolitiek."],
+ ["l4","Wat is een regentes?",["Een vrouw die bestuurt tot haar zoon oud genoeg is","Een non","Een vrouw die regen voorspelt","Een dienstmeid"],0,"Na de dood van haar man."],
+ ["l4","Hoe ging het op een middeleeuwse school?",["Les hardop opzeggen, grote klassen, lijfstraffen","Elk kind had een tablet","Kleine klassen van 10 leerlingen","Geen straffen"],0,"Klassen van meer dan 100 leerlingen en geen boeken."],
+ ["l4","Sinds wanneer geldt het Kinderrechtenverdrag in België?",["1992","1789","1945","1122"],0,"Elk kind heeft recht op bescherming, onderwijs en gelijke kansen."]
+],
+gaten:[
+ {id:"h5-g-l2",les:"l2",titel:"Christianisering",
+  tekst:"De Germanen waren {polytheïstisch}, christenen zijn {monotheïstisch}. Door hun {zendingsopdracht} trokken {missionarissen} rond om heidenen te bekeren. In de {7e} eeuw kwam {Sint-Amandus} naar Gent. Oude feesten kregen een christelijke betekenis: het lentefeest werd {Pasen}. Rond {Sint-Nicolaas} ontstond later {mythevorming}.",
+  extra:["lepra","Eleonora","10e"]},
+ {id:"h5-g-l4",les:"l4",titel:"Mensen in de marge",
+  tekst:"Armen, zieken en vreemdelingen leefden aan de {rand} van de samenleving. Het geloof zorgde voor een dubbel beeld: {zorg} én {uitsluiting}. Vanaf de 12e eeuw deelden {armentafels} eten uit. Melaatsen werden vaak gediscrimineerd uit {angst}. De middeleeuwen waren een {patriarchale} samenleving. Vandaag vinden we {inclusie} en {gelijkwaardigheid} belangrijk.",
+  extra:["segregatie","missionaris","Pasen"]},
+ {id:"h5-g-l4b",les:"l4",titel:"Vrouwen en kinderen",
+  tekst:"Adellijke kinderen werden uitgehuwelijkt voor grond of vrede: dat heet {huwelijkspolitiek}. Een dochter zonder broers was een {erfdochter}. Na de dood van haar man kon een vrouw besturen als {regentes}. {Eleonora} van Aquitanië werd koningin van Frankrijk en van {Engeland}. Arme kinderen gingen niet naar {school}. Vandaag beschermt het {Kinderrechtenverdrag} alle kinderen.",
+  extra:["abdis","relikwie","Vlaanderen"]}
+]
+}
+];
 
 /* =====================================================================
    APP
@@ -495,7 +997,7 @@ HOOFDSTUKKEN.forEach(H => {
   H.sorteer.forEach(s => s.items = s.items.map(([t, k], i) => ({t, k, i})));
 });
 
-let H = HOOFDSTUKKEN[0];
+let H = HOOFDSTUKKEN.find(h => h.id === store.hfd) || HOOFDSTUKKEN[0];
 let les = "alle";
 let act = {};
 const inItem = x => les === "alle" || x.les === les;
@@ -553,14 +1055,13 @@ function home(){
     }
     return `<button class="tile" data-act="open" data-type="${T.id}"><span class="ico">${T.ico}</span><b>${T.naam}</b><span class="meta">${T.uitleg} · ${meta}</span>${prog ? `<span class="prog">${prog}</span>` : ""}</button>`;
   }).join("");
-  const sel = HOOFDSTUKKEN.length > 1
-    ? `<select data-hfd aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => `<option value="${h.id}" ${h === H ? "selected" : ""}>${esc(h.titel)}</option>`).join("")}</select>` : "";
-  view(`<div class="top"><div><h1>Geschiedenis oefenen</h1><p class="sub">${esc(H.titel)}</p></div>${sel}</div>
-    <div class="chips">${chips}</div><div class="tiles">${tiles}</div>
+  const seg = HOOFDSTUKKEN.length > 1
+    ? `<div class="seg" role="tablist" aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => { const [code, naam] = h.titel.split(" – "); return `<button class="${h === H ? "on" : ""}" data-act="hfd" data-id="${h.id}" role="tab" aria-selected="${h === H}"><b>${esc(code)}</b><small>${esc(naam || "")}</small></button>`; }).join("")}</div>` : "";
+  view(`<div class="top"><div><h1>Geschiedenis oefenen</h1><p class="sub">${esc(H.titel)}</p></div></div>
+    ${seg}<div class="chips">${chips}</div><div class="tiles">${tiles}</div>
     <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><span class="links"><button data-act="stats">Overzicht</button><button data-act="reset">Vooruitgang wissen</button></span></footer>`, true);
-  const s = app.querySelector("[data-hfd]");
-  if (s) s.onchange = () => { H = HOOFDSTUKKEN.find(h => h.id === s.value); les = "alle"; home(); };
   act = {
+    hfd: d => { H = HOOFDSTUKKEN.find(h => h.id === d.id); store.hfd = H.id; save(); les = "alle"; home(); },
     les: d => { les = d.id; home(); },
     open: d => {
       if (d.type === "kaarten") return kaarten();
@@ -586,36 +1087,36 @@ function overzicht(){
 
   // per les
   const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
-  const lessen = H.lessen.concat([{id:"mix", kort:"Hele hoofdstuk"}]).map(L => {
-    const cs = H.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
-    const sets = setTypes.flatMap(t => H[t].filter(s => s.les === L.id));
+  const lessen = HOOFDSTUKKEN.map(HC => `<li class="hchap">${esc(HC.titel)}</li>` + HC.lessen.concat([{id:"mix", kort:"Hele hoofdstuk"}]).map(L => {
+    const cs = HC.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const sets = setTypes.flatMap(t => HC[t].filter(s => s.les === L.id));
     const done = sets.filter(s => store.best[s.id] !== undefined);
     const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
     const sk = L.id === "mix" ? "alle" : L.id;
-    const mc = store.best["mc|" + H.id + "|" + sk], tt = store.best["toets|" + H.id + "|" + sk];
+    const mc = store.best["mc|" + HC.id + "|" + sk], tt = store.best["toets|" + HC.id + "|" + sk];
     const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
     const lines = [];
     if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
     if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
     lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
     return `<li><div class="t1"><span>${esc(L.kort)}</span><b>${Math.round(pct)}%</b></div><div class="track"><i style="width:${pct}%"></i></div><div class="t2">${lines.join("<br>")}</div></li>`;
-  }).join("");
+  }).join("")).join("");
 
   // oefenbeurten
-  const runs = store.log.filter(r => r.h === H.id && r.a > 0).slice(0, 40).map(r => {
+  const runs = store.log.filter(r => r.a > 0).slice(0, 40).map(r => {
     const status = r.fin ? `<span class="badge ${r.pct >= 90 ? "ok" : "mid"}">${r.pct}%</span>`
       : r.type === "Flashcards" ? `<span class="badge">${r.ok}/${r.a} gekend</span>` : `<span class="badge">gestopt</span>`;
-    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
+    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc((r.h || "").toUpperCase())} · ${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
   }).join("") || `<li class="empty">Nog niets geoefend op dit toestel.</li>`;
 
   // moeilijkst
   const ratio = e => e.w / (e.r + e.w);
-  const hard = Object.entries(store.err).filter(([k, e]) => k.startsWith(H.id + "|") && e.w > 0)
+  const hard = Object.entries(store.err).filter(([k, e]) => e.w > 0)
     .sort((a, b) => b[1].w - a[1].w || ratio(b[1]) - ratio(a[1])).slice(0, 15).map(([k, e]) =>
-      `<li><div><span class="hl">${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
+      `<li><div><span class="hl"><small style="color:var(--muted)">${esc(k.split("|")[0].toUpperCase())}</small> ${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
     || `<li class="empty">Nog geen fouten.</li>`;
 
-  view(shell("Overzicht", H.titel, `
+  view(shell("Overzicht", "Alle hoofdstukken", `
     <div class="box"><h2>Oefentijd</h2><div class="ktiles">${tile("Vandaag", today, "")}${tile("7 dagen", week, `${week.n} dag${week.n === 1 ? "" : "en"} geoefend`)}${tile("Totaal", all, all.a ? `${Math.round(100 * all.ok / all.a)}% juist` : "")}</div>
       <div class="read" id="k-read">${readout(13)}</div>
       <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
@@ -949,7 +1450,7 @@ function toets(){
 (function start(){
   const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
   const starters = {sorteer, volgorde, verbind, gaten};
-  if (starters[type]) { const s = H[type].find(x => x.id === id); if (s) return starters[type](s, () => setList(type)); return setList(type); }
+  if (starters[type]) { for (const HC of HOOFDSTUKKEN) { const s = HC[type].find(x => x.id === id); if (s) { H = HC; return starters[type](s, () => setList(type)); } } return setList(type); }
   if (type === "kaarten") return kaarten();
   if (type === "mc") return meerkeuze();
   if (type === "toets") return toets();
