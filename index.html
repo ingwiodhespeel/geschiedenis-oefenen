@@ -124,6 +124,43 @@ select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--l
 .review b{color:var(--good)}
 footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
+footer .links{display:flex;gap:16px}
+/* overzicht */
+.box{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-bottom:14px}
+.box h2{margin:0 0 10px}
+.ktiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ktile{background:var(--bg);border-radius:12px;padding:10px;min-width:0}
+.ktile .k{font-size:.8rem;color:var(--muted)}
+.ktile .v{font-size:1.15rem;font-weight:700;white-space:nowrap}
+.ktile .s{font-size:.75rem;color:var(--muted)}
+.read{font-size:.9rem;min-height:1.4em;margin:14px 0 6px}
+.plot{position:relative;padding-top:16px}
+.ytop{position:absolute;right:0;top:0;font-size:.7rem;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;border-bottom:1px solid var(--line);border-top:1px dashed var(--line)}
+.bars .b{flex:1;height:100%;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0}
+.bars .b i{display:block;width:100%;max-width:20px;background:var(--accent);opacity:.7;border-radius:4px 4px 0 0}
+.bars .b.zero i{background:var(--line);opacity:1}
+.bars .b.sel i{opacity:1}
+.days{display:flex;gap:3px;margin-top:4px}
+.days span{flex:1;text-align:center;font-size:.7rem;color:var(--muted)}
+.days .today{color:var(--ink);font-weight:700}
+.note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
+.note.center{text-align:center}
+.tlist,.rlist,.hard{list-style:none;margin:0;padding:0}
+.tlist li,.rlist li,.hard li{padding:10px 0;border-top:1px solid var(--line)}
+.tlist li:first-child,.rlist li:first-child,.hard li:first-child{border-top:0}
+.t1,.r1{display:flex;justify-content:space-between;gap:10px}
+.r1 span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.r2{font-size:.9rem;color:var(--muted)}
+.r3{margin-top:3px}
+.t2{font-size:.88rem;color:var(--muted);margin-top:4px}
+.track{height:7px;background:var(--line);border-radius:7px;overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--good);border-radius:7px}
+.hard li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.hl{display:block;font-size:.93rem}
+.hj{display:block;font-size:.88rem;color:var(--good);font-weight:600}
+.x{flex:none;text-align:right;font-weight:700;color:var(--bad);font-size:.9rem}
+.x small{display:block;color:var(--muted);font-weight:500;font-size:.75rem}
 @media (max-width:480px){
   h1{font-size:1.25rem}
   .match{gap:6px}.match .card-chip{font-size:.86rem;padding:8px}
@@ -415,9 +452,38 @@ const app = document.getElementById("app");
 const KEY = "geschiedenis-oefenen-v1";
 let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
-store.best = store.best || {}; store.known = store.known || {};
+function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; }
+initStore();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
+
+/* ---- bijhouden voor het overzicht ---- */
+const DOW = ["zo","ma","di","wo","do","vr","za"];
+const pad2 = n => String(n).padStart(2, "0");
+const dayKey = t => { const d = new Date(t); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); };
+const keyDate = k => new Date(k + "T12:00:00");
+function lastKeys(n){ const d = new Date(); d.setHours(12, 0, 0, 0); const out = []; for (let i = 0; i < n; i++) { out.push(dayKey(d)); d.setDate(d.getDate() - 1); } return out.reverse(); }
+function fmtDur(ms){ const m = Math.round(ms / 60000); if (ms > 0 && m < 1) return "< 1 min"; return m < 60 ? m + " min" : Math.floor(m / 60) + " u " + (m % 60) + " min"; }
+function fmtDate(t, time){ const d = new Date(t); let s = DOW[d.getDay()] + " " + d.getDate() + " " + d.toLocaleDateString("nl-BE", {month:"short"}).replace(".", ""); if (time) s += ", " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); return s; }
+let cur = null, lastT = 0;
+// start van een oefenbeurt
+function begin(type, titel, lesId){
+  const now = Date.now();
+  cur = {t0:now, t1:now, h:H.id, type, titel, les:lesId, ms:0, a:0, ok:0, pct:null};
+  store.log = store.log.filter(r => r.a > 0);
+  store.log.unshift(cur); store.log = store.log.slice(0, 80); lastT = now; save();
+}
+// één antwoord: telt tijd (max. 90 s per antwoord) en houdt fouten bij
+function rec(key, label, juist, ok){
+  const now = Date.now(), dt = Math.min(Math.max(now - (lastT || now), 0), 90000); lastT = now;
+  const dk = dayKey(now), d = store.days[dk] = store.days[dk] || {ms:0, a:0, ok:0};
+  d.ms += dt; d.a++; if (ok) d.ok++;
+  if (cur) { cur.ms += dt; cur.a++; if (ok) cur.ok++; cur.t1 = now; }
+  const k = H.id + "|" + key, e = store.err[k] = store.err[k] || {r:0, w:0};
+  e.label = label; e.juist = juist; if (ok) e.r++; else e.w++; e.l = ok ? 1 : 0;
+  save();
+}
+function endRun(pct){ if (cur) { cur.pct = pct; cur.fin = true; save(); } }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -491,7 +557,7 @@ function home(){
     ? `<select data-hfd aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => `<option value="${h.id}" ${h === H ? "selected" : ""}>${esc(h.titel)}</option>`).join("")}</select>` : "";
   view(`<div class="top"><div><h1>Geschiedenis oefenen</h1><p class="sub">${esc(H.titel)}</p></div>${sel}</div>
     <div class="chips">${chips}</div><div class="tiles">${tiles}</div>
-    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><button data-act="reset">Vooruitgang wissen</button></footer>`, true);
+    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><span class="links"><button data-act="stats">Overzicht</button><button data-act="reset">Vooruitgang wissen</button></span></footer>`, true);
   const s = app.querySelector("[data-hfd]");
   if (s) s.onchange = () => { H = HOOFDSTUKKEN.find(h => h.id === s.value); les = "alle"; home(); };
   act = {
@@ -502,8 +568,63 @@ function home(){
       if (d.type === "toets") return toets();
       setList(d.type);
     },
-    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {best:{}, known:{}}; save(); home(); } }
+    stats: overzicht,
+    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {}; initStore(); cur = null; save(); home(); } }
   };
+}
+
+/* ---------------- OVERZICHT ---------------- */
+function overzicht(){
+  const sum = keys => keys.reduce((o, k) => { const d = store.days[k]; if (d && d.a) { o.ms += d.ms; o.a += d.a; o.ok += d.ok; o.n++; } return o; }, {ms:0, a:0, ok:0, n:0});
+  const today = sum([dayKey(Date.now())]), week = sum(lastKeys(7)), all = sum(Object.keys(store.days));
+  const tile = (k, o, extra) => `<div class="ktile"><div class="k">${k}</div><div class="v">${fmtDur(o.ms)}</div><div class="s">${o.a} antwoord${o.a === 1 ? "" : "en"}${extra ? "<br>" + extra : ""}</div></div>`;
+  const ks = lastKeys(14), vals = ks.map(k => store.days[k] || {ms:0, a:0, ok:0});
+  const top = Math.max(10, Math.ceil(Math.max(0, ...vals.map(v => v.ms / 60000)) / 10) * 10);
+  const bars = ks.map((k, i) => { const m = vals[i].ms / 60000; return `<button class="b ${m ? "" : "zero"}" data-act="dag" data-i="${i}" aria-label="${fmtDate(keyDate(k))}: ${fmtDur(vals[i].ms)}"><i style="height:${m ? Math.max(3, 100 * m / top) + "%" : "2px"}"></i></button>`; }).join("");
+  const days = ks.map((k, i) => `<span class="${i === 13 ? "today" : ""}">${DOW[keyDate(k).getDay()]}</span>`).join("");
+  const readout = i => { const v = vals[i]; return `<b>${i === 13 ? "Vandaag" : fmtDate(keyDate(ks[i]))}</b> · ` + (v.a ? `${fmtDur(v.ms)} · ${v.a} antwoorden · ${Math.round(100 * v.ok / v.a)}% juist` : "niet geoefend"); };
+
+  // per les
+  const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
+  const lessen = H.lessen.concat([{id:"mix", kort:"Hele hoofdstuk"}]).map(L => {
+    const cs = H.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const sets = setTypes.flatMap(t => H[t].filter(s => s.les === L.id));
+    const done = sets.filter(s => store.best[s.id] !== undefined);
+    const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
+    const sk = L.id === "mix" ? "alle" : L.id;
+    const mc = store.best["mc|" + H.id + "|" + sk], tt = store.best["toets|" + H.id + "|" + sk];
+    const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
+    const lines = [];
+    if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
+    if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
+    lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
+    return `<li><div class="t1"><span>${esc(L.kort)}</span><b>${Math.round(pct)}%</b></div><div class="track"><i style="width:${pct}%"></i></div><div class="t2">${lines.join("<br>")}</div></li>`;
+  }).join("");
+
+  // oefenbeurten
+  const runs = store.log.filter(r => r.h === H.id && r.a > 0).slice(0, 40).map(r => {
+    const status = r.fin ? `<span class="badge ${r.pct >= 90 ? "ok" : "mid"}">${r.pct}%</span>`
+      : r.type === "Flashcards" ? `<span class="badge">${r.ok}/${r.a} gekend</span>` : `<span class="badge">gestopt</span>`;
+    return `<li><div class="r1"><b>${fmtDate(r.t0, true)}</b><span>${fmtDur(r.ms)} · ${r.a} antw.</span></div><div class="r2">${esc(r.type)} · ${esc(r.titel)}</div><div class="r3">${status}</div></li>`;
+  }).join("") || `<li class="empty">Nog niets geoefend op dit toestel.</li>`;
+
+  // moeilijkst
+  const ratio = e => e.w / (e.r + e.w);
+  const hard = Object.entries(store.err).filter(([k, e]) => k.startsWith(H.id + "|") && e.w > 0)
+    .sort((a, b) => b[1].w - a[1].w || ratio(b[1]) - ratio(a[1])).slice(0, 15).map(([k, e]) =>
+      `<li><div><span class="hl">${esc(e.label)}</span><span class="hj">➜ ${esc(e.juist)}</span></div><span class="x">${e.w}× fout<small>${e.r}× juist${e.l === 1 ? " · laatst juist" : " · laatst fout"}</small></span></li>`).join("")
+    || `<li class="empty">Nog geen fouten.</li>`;
+
+  view(shell("Overzicht", H.titel, `
+    <div class="box"><h2>Oefentijd</h2><div class="ktiles">${tile("Vandaag", today, "")}${tile("7 dagen", week, `${week.n} dag${week.n === 1 ? "" : "en"} geoefend`)}${tile("Totaal", all, all.a ? `${Math.round(100 * all.ok / all.a)}% juist` : "")}</div>
+      <div class="read" id="k-read">${readout(13)}</div>
+      <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
+      <p class="note">Minuten per dag, laatste 14 dagen. Tik op een dag voor details. Alleen actieve tijd telt: per antwoord maximaal anderhalve minuut.</p></div>
+    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
+    <div class="box"><h2>Oefenbeurten</h2><ul class="rlist">${runs}</ul></div>
+    <div class="box"><h2>Wat nog moeilijk is</h2><ul class="hard">${hard}</ul></div>
+    <p class="note center">Deze gegevens staan alleen op dit toestel, in deze browser.</p>`), true);
+  act = { back: home, dag: d => { app.querySelector("#k-read").innerHTML = readout(+d.i); app.querySelectorAll(".bars .b").forEach(b => b.classList.toggle("sel", b.dataset.i === d.i)); } };
 }
 
 /* ---------------- LIJST VAN OEFENINGEN ---------------- */
@@ -533,6 +654,7 @@ function kaarten(){
     let c = H.kaarten.filter(inItem).filter(k => filter === "alle" || k.t === filter);
     if (alleenNieuw) c = c.filter(k => !store.known[k.id]);
     queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+    begin("Flashcards", lesNaam(les) || "Alles", les);
   }
   const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
   function render(){
@@ -553,7 +675,7 @@ function kaarten(){
   }
   function answer(ok){
     const k = queue.shift();
-    store.known[k.id] = ok; save();
+    store.known[k.id] = ok; rec("k|" + k.v, k.v, k.a, ok);
     if (ok) gekend++; else queue.splice(Math.min(3, queue.length), 0, k);
     flipped = false; render();
   }
@@ -578,7 +700,7 @@ function kaarten(){
 /* ---------------- SORTEREN ---------------- */
 function sorteer(set, back){
   let pool, placed, sel, fout, msg, flash;
-  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; }
+  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; begin("Sorteren", set.titel, set.les); }
   function render(){
     if (!pool.length) return finish();
     const chips = pool.map(it => `<button class="card-chip ${sel === it.i ? "sel" : ""} ${fout.has(it.i) ? "wasbad" : ""}" draggable="true" data-drag data-act="pick" data-i="${it.i}">${esc(it.t)}</button>`).join("");
@@ -590,13 +712,14 @@ function sorteer(set, back){
   function drop(k){
     if (sel === null) { msg = {t:"Tik eerst op een kaartje.", cls:"bad"}; return render(); }
     const it = pool.find(x => x.i === sel);
+    rec("s|" + set.id + "|" + it.i, it.t, set.kolommen[it.k], it.k === k);
     if (it.k === k) { placed[k].push(it); pool = pool.filter(x => x !== it); msg = {t:"Juist! ✓", cls:"good"}; flash = {k, cls:"flash-good"}; }
     else { fout.add(it.i); msg = {t:`Niet juist: „${it.t}” hoort niet bij ${set.kolommen[k]}. Probeer opnieuw.`, cls:"bad"}; flash = {k, cls:"flash-bad"}; }
     sel = null; render();
   }
   function finish(){
     const n = set.items.length, pct = Math.round((n - fout.size) / n * 100);
-    saveBest(set.id, pct);
+    saveBest(set.id, pct); endRun(pct);
     const wrong = set.items.filter(it => fout.has(it.i));
     const extra = wrong.length ? `<div class="review"><p><b style="color:inherit">Hier vergiste je je eerst:</b></p>${wrong.map(it => `<div>${esc(it.t)} ➜ <b>${esc(set.kolommen[it.k])}</b></div>`).join("")}</div>` : "";
     resultaat(set.titel, pct, extra, () => { reset(); render(); bind(); }, back);
@@ -619,6 +742,7 @@ function volgorde(set, back){
     const idx = set.items.map((_, i) => i);
     do { pool = shuffle(idx); } while (pool.every((v, i) => v === i) && idx.length > 1);
     ans = []; checked = false; toon = false;
+    begin("Volgorde", set.titel, set.les);
   }
   function render(){
     const seq = ans.map((v, pos) => {
@@ -643,7 +767,12 @@ function volgorde(set, back){
     pick: d => { if (checked) return; const v = +d.v; pool = pool.filter(x => x !== v); ans.push(v); render(); },
     unpick: d => { if (checked) return; const v = ans.splice(+d.pos, 1)[0]; pool.push(v); render(); },
     clear: () => { pool = pool.concat(ans); ans = []; render(); },
-    check: () => { checked = true; saveBest(set.id, Math.round(ans.filter((v, p) => v === p).length / ans.length * 100)); render(); },
+    check: () => {
+      checked = true;
+      ans.forEach((v, p) => rec("v|" + set.id + "|" + v, `Volgorde „${set.titel}”: ${set.items[v]}`, "plaats " + (v + 1), v === p));
+      const pct = Math.round(ans.filter((v, p) => v === p).length / ans.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
+    },
     toon: () => { toon = true; render(); },
     retry: () => { reset(); render(); }
   };
@@ -652,7 +781,7 @@ function volgorde(set, back){
 /* ---------------- VERBINDEN ---------------- */
 function verbind(set, back){
   let L, R, selL, selR, done, fout, bad;
-  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; }
+  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; begin("Verbinden", set.titel, set.les); }
   function render(){
     if (done.size === set.paren.length) return finish();
     const side = (arr, s, sel, act) => arr.map(i => {
@@ -667,12 +796,13 @@ function verbind(set, back){
   }
   function attempt(){
     if (selL === null || selR === null) return render();
+    rec("c|" + set.id + "|" + selL, set.paren[selL][0], set.paren[selL][1], selL === selR);
     if (selL === selR) done.add(selL); else { fout++; bad = [selL, selR]; }
     selL = selR = null; render();
   }
   function finish(){
     const n = set.paren.length, pct = Math.max(0, Math.round((n - fout) / n * 100));
-    saveBest(set.id, pct);
+    saveBest(set.id, pct); endRun(pct);
     const extra = `<div class="review">${set.paren.map(p => `<div style="border-left-color:var(--good)">${esc(p[0])} ➜ <b>${esc(p[1])}</b></div>`).join("")}</div>`;
     resultaat(set.titel, pct, (fout ? `<p>${fout} keer fout verbonden.</p>` : "") + extra, () => { reset(); bindV(); render(); }, back);
   }
@@ -695,10 +825,10 @@ function prepQ(q){
 function meerkeuze(){
   const id = "mc|" + H.id + "|" + les;
   let qs, n, goed, chosen, wrong;
-  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; }
+  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; begin("Meerkeuze", lesNaam(les) || "Alles", les); }
   function render(){
     if (n >= qs.length) {
-      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct);
+      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct); endRun(pct);
       const extra = wrong.length ? `<div class="review">${wrong.map(q => `<div>${esc(q.v)}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("")}</div>` : "";
       return resultaat("Meerkeuze", pct, `<p>${goed} van de ${qs.length} juist.</p>` + extra, () => { reset(); bindM(); render(); }, home);
     }
@@ -716,7 +846,7 @@ function meerkeuze(){
   function bindM(){
     act = {
       back: home,
-      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; if (chosen === q.ans) goed++; else wrong.push(q); render(); },
+      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; rec("q|" + q.v, q.v, q.opts[q.ans], chosen === q.ans); if (chosen === q.ans) goed++; else wrong.push(q); render(); },
       next: () => { n++; chosen = null; render(); window.scrollTo(0, 0); },
       key: e => { if (chosen !== null && e.key === "Enter") { n++; chosen = null; render(); } }
     };
@@ -729,7 +859,7 @@ function gaten(set, back){
   const parts = set.tekst.split(/\{([^}]+)\}/);
   const answers = parts.filter((_, i) => i % 2 === 1);
   let bank, fill, selGap, checked;
-  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; }
+  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; begin("Gatentekst", set.titel, set.les); }
   function render(){
     let g = 0;
     const text = parts.map((p, i) => {
@@ -769,8 +899,10 @@ function gaten(set, back){
     },
     check: () => {
       checked = true;
+      fill.forEach((b, gi) => rec("g|" + set.id + "|" + gi, `Gatentekst „${set.titel}”, gat ${gi + 1}`, answers[gi], bank[b].w.toLowerCase() === answers[gi].toLowerCase()));
       const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
-      saveBest(set.id, Math.round(goed / answers.length * 100)); render();
+      const pct = Math.round(goed / answers.length * 100);
+      saveBest(set.id, pct); endRun(pct); render();
     },
     retry: () => { reset(); render(); }
   };
@@ -793,11 +925,12 @@ function toets(){
     const mc = shuffle(H.mc.filter(inItem)).slice(0, 4).map(prepQ);
     const kaart = shuffle(H.kaarten.filter(inItem)).slice(0, 10 - mc.length).map(genQ);
     qs = shuffle(mc.concat(kaart)); n = 0; antwoorden = [];
+    begin("Mini-toets", lesNaam(les) || "Alles", les);
   }
   function render(){
     if (n >= qs.length) {
       const goed = qs.filter((q, i) => antwoorden[i] === q.ans).length, pct = Math.round(goed / qs.length * 100);
-      saveBest(id, pct);
+      saveBest(id, pct); endRun(pct);
       const wrong = qs.map((q, i) => antwoorden[i] === q.ans ? "" : `<div>${esc(q.v)}<br>Jij: ${esc(q.opts[antwoorden[i]])}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("");
       return resultaat("Mini-toets", pct, `<p>${goed} van de ${qs.length} juist.</p>${wrong ? `<div class="review">${wrong}</div>` : ""}`, () => { reset(); bindT(); render(); }, home);
     }
@@ -807,7 +940,7 @@ function toets(){
       <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${q.opts.map((o, i) => `<button data-act="kies" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`));
   }
   function bindT(){
-    act = { back: home, kies: d => { antwoorden[n] = +d.i; n++; render(); window.scrollTo(0, 0); } };
+    act = { back: home, kies: d => { const q = qs[n]; antwoorden[n] = +d.i; rec("q|" + q.v, q.v, q.opts[q.ans], +d.i === q.ans); n++; render(); window.scrollTo(0, 0); } };
   }
   reset(); bindT(); render(); window.scrollTo(0, 0);
 }
