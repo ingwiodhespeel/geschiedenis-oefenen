@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geschiedenis oefenen</title>
+<style>
+:root{
+  --bg:#f5f3ee;--surface:#fff;--ink:#1c2230;--muted:#636b7a;--line:#e2dfd6;
+  --accent:#2f5bd3;--accent-ink:#fff;--accent-bg:#e8eefc;
+  --good:#1d8657;--good-bg:#e3f4ec;--bad:#cc4137;--bad-bg:#fbe9e7;--warn:#a86a00;--warn-bg:#fdf1d8;
+  --shadow:0 1px 2px rgba(20,25,40,.06),0 8px 24px rgba(20,25,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#13151a;--surface:#1d2028;--ink:#eceef3;--muted:#9aa1ae;--line:#2f333d;
+  --accent:#7d9bff;--accent-ink:#0e1430;--accent-bg:#232c48;
+  --good:#4cc38a;--good-bg:#17322a;--bad:#ff7d72;--bad-bg:#3a1f1d;--warn:#f0b54a;--warn-bg:#3a2e15;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:760px;margin:0 auto;padding:16px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.92rem}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.back{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;flex:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.95rem}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .ico{font-size:1.6rem}
+.tile b{font-size:1.08rem}
+.tile .meta{color:var(--muted);font-size:.88rem}
+.tile .prog{margin-top:6px;font-size:.82rem;font-weight:600;color:var(--accent);background:var(--accent-bg);padding:2px 9px;border-radius:999px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.item small{display:block;color:var(--muted)}
+.badge{flex:none;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--muted)}
+.badge.ok{background:var(--good-bg);color:var(--good)}
+.badge.mid{background:var(--warn-bg);color:var(--warn)}
+.task{background:var(--accent-bg);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:.95rem}
+.msg{min-height:1.5em;font-weight:600;margin:8px 0}
+.msg.bad{color:var(--bad)} .msg.good{color:var(--good)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed var(--line);border-radius:14px;margin-bottom:14px}
+.card-chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow);font-size:.95rem;text-align:left;touch-action:manipulation}
+.card-chip.sel{outline:3px solid var(--accent);border-color:var(--accent)}
+.card-chip.wasbad{border-left:4px solid var(--bad)}
+.card-chip.placed{box-shadow:none;background:var(--good-bg);border-color:transparent;cursor:default}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.col{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px;min-height:120px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.col h3{margin:0 0 4px;font-size:.98rem}
+.col.armed{border-color:var(--accent);background:var(--accent-bg)}
+.flash-bad{animation:shake .35s;border-color:var(--bad)!important;background:var(--bad-bg)!important}
+.flash-good{animation:pop .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 18px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row.center{justify-content:center}
+/* flashcards */
+.flash{position:relative;width:100%;min-height:230px;border:none;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:28px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.flash .kind{position:absolute;top:12px;left:16px;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.flash .front{font-size:1.6rem;font-weight:700}
+.flash .backside{font-size:1.15rem;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);width:100%}
+.flash .hint{position:absolute;bottom:10px;font-size:.8rem;color:var(--muted)}
+.counter{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:8px 2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toggle{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.toggle.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent)}
+/* volgorde */
+.seq{display:flex;flex-direction:column;gap:8px;counter-reset:n;margin-bottom:14px;min-height:60px;padding:10px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.seq .card-chip{display:flex;gap:10px;align-items:center;width:100%}
+.seq .card-chip::before{counter-increment:n;content:counter(n);flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent-bg);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+.seq .card-chip.right{background:var(--good-bg);border-color:var(--good)}
+.seq .card-chip.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.yr{margin-left:auto;font-weight:700;color:var(--muted);font-size:.85rem}
+.empty{color:var(--muted);font-size:.9rem;padding:6px}
+/* verbinden */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .side{display:flex;flex-direction:column;gap:8px}
+.match .card-chip{width:100%;min-height:52px}
+.match .card-chip.done{background:var(--good-bg);border-color:transparent;box-shadow:none;color:var(--good);cursor:default}
+/* meerkeuze */
+.q{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:20px}
+.q .vraag{font-size:1.15rem;font-weight:650;margin-bottom:14px}
+.ans{display:flex;flex-direction:column;gap:8px}
+.ans button{text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px}
+.ans button.right{border-color:var(--good);background:var(--good-bg)}
+.ans button.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.ans button.picked{border-color:var(--accent);background:var(--accent-bg)}
+.uitleg{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);font-size:.95rem}
+.bar-prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.bar-prog i{display:block;height:100%;background:var(--accent);border-radius:6px}
+/* gatentekst */
+.gtext{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);padding:18px;line-height:2.3;font-size:1.05rem}
+.gap{display:inline-block;min-width:96px;border:none;border-bottom:2px solid var(--muted);background:var(--accent-bg);border-radius:6px 6px 0 0;padding:0 8px;line-height:1.7;margin:0 2px;color:var(--ink)}
+.gap.sel{outline:3px solid var(--accent)}
+.gap.right{background:var(--good-bg);border-color:var(--good)}
+.gap.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bank .card-chip.used{opacity:.3;cursor:default}
+/* resultaat */
+.result{text-align:center;padding:10px 0}
+.score{font-size:3.4rem;font-weight:800;margin:6px 0}
+.score.ok{color:var(--good)} .score.mid{color:var(--warn)} .score.low{color:var(--bad)}
+.review{text-align:left;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.review div{background:var(--surface);border-left:4px solid var(--bad);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.review b{color:var(--good)}
+footer{margin-top:34px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0}
+@media (max-width:480px){
+  h1{font-size:1.25rem}
+  .match{gap:6px}.match .card-chip{font-size:.86rem;padding:8px}
+  .flash .front{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =====================================================================
+   INHOUD – per hoofdstuk één object. Nieuwe hoofdstukken: voeg een
+   object toe aan HOOFDSTUKKEN met dezelfde velden.
+   les: "l1" / "l2" / "l3" = één les, "mix" = over het hele hoofdstuk
+   ===================================================================== */
+const HOOFDSTUKKEN = [{
+id:"h2",
+titel:"H2 – Germanen, Franken en Vikingen",
+lessen:[
+  {id:"l1", kort:"Les 1 · Rome valt"},
+  {id:"l2", kort:"Les 2 · De Franken"},
+  {id:"l3", kort:"Les 3 · De Vikingen"}
+],
+
+/* ---------- FLASHCARDS  t: begrip | persoon | datum ---------- */
+kaarten:[
+ // Les 1
+ ["l1","begrip","interne factor","oorzaak van de val van Rome binnen het rijk (bv. zwakke keizers)"],
+ ["l1","begrip","externe factor","oorzaak van de val van Rome van buiten het rijk (bv. de Hunnen)"],
+ ["l1","begrip","volksverhuizing","grote groepen mensen trekken naar een ander gebied"],
+ ["l1","begrip","pushfactor","een reden om weg te gaan uit een gebied (bv. hongersnood)"],
+ ["l1","begrip","pullfactor","een reden om naar een gebied toe te trekken (bv. vruchtbare grond)"],
+ ["l1","begrip","nomaden","mensen zonder vaste woonplaats die rondtrekken met hun vee"],
+ ["l1","begrip","ruitervolk","nomadisch volk dat te paard reist en vecht (bv. de Hunnen)"],
+ ["l1","begrip","foederati","Germanen die in het Romeinse Rijk mochten wonen in ruil voor militaire hulp"],
+ ["l1","begrip","limes","de verdedigde grens van het Romeinse Rijk"],
+ ["l1","begrip","polytheïsme","geloof in meerdere goden"],
+ ["l1","begrip","monotheïsme","geloof in één God (bv. het christendom)"],
+ ["l1","begrip","gewoonterecht","ongeschreven regels die mondeling worden doorgegeven"],
+ ["l1","begrip","ruilhandel","spullen ruilen zonder geld"],
+ ["l1","begrip","autarkisch","alles zelf maken wat je nodig hebt"],
+ ["l1","begrip","continuïteit","iets blijft hetzelfde"],
+ ["l1","begrip","discontinuïteit","iets verandert"],
+ ["l1","begrip","Byzantijnse Rijk","het Oost-Romeinse Rijk, dat na 476 bleef bestaan"],
+ ["l1","begrip","Gallo-Romeinen","de Romeinse inwoners van Gallië (het huidige Frankrijk)"],
+ ["l1","datum","ca. 375","de Hunnen komen naar Europa"],
+ ["l1","datum","476","val van het West-Romeinse Rijk"],
+ ["l1","datum","4e – 5e eeuw","de Germaanse volksverhuizingen"],
+ // Les 2
+ ["l2","begrip","Franken","Germaans volk dat een groot rijk uitbouwde"],
+ ["l2","begrip","dynastie","koningsfamilie: de macht gaat van vader op zoon"],
+ ["l2","begrip","Merovingers","de eerste Frankische koningsfamilie (bv. Clovis)"],
+ ["l2","begrip","Karolingers","de koningsfamilie van Karel de Grote"],
+ ["l2","begrip","erfelijke monarchie","het koningschap gaat over via erfenis"],
+ ["l2","begrip","hofmeier","eerst de belangrijkste dienaar van de koning, later de echte baas"],
+ ["l2","begrip","vadsige koningen","luie Merovingische koningen die alleen nog voor de schijn regeerden"],
+ ["l2","begrip","Lex Salica","het wetboek van de Franken (Salische wet)"],
+ ["l2","begrip","Salische erfwet","alleen zonen erven, allemaal een gelijk deel"],
+ ["l2","begrip","kerstening","verspreiding van het christendom"],
+ ["l2","begrip","heidenen","mensen die (volgens christenen) het christendom niet volgen"],
+ ["l2","begrip","ketters","mensen die volgens de Kerk een verkeerd christelijk geloof hebben"],
+ ["l2","begrip","eurocentrische visie","Europa wordt belangrijker voorgesteld dan de rest van de wereld"],
+ ["l2","begrip","mythevorming","een verhaal over het verleden dat niet (helemaal) klopt met de feiten"],
+ ["l2","begrip","gouw","bestuurlijk gebied in het rijk, zoals een provincie"],
+ ["l2","begrip","gouwgraaf","bestuurder van een gouw"],
+ ["l2","begrip","hertog","bestuurder van een groot gebied en legeraanvoerder"],
+ ["l2","begrip","mark","grensgebied dat extra beschermd werd"],
+ ["l2","begrip","markgraaf","bestuurder van een mark, dient ook in het leger"],
+ ["l2","begrip","zendgraaf","controleur van de koning die de graven controleert"],
+ ["l2","begrip","palts","tijdelijke verblijfplaats van de koning"],
+ ["l2","begrip","centralistisch rijk","rijk waarin alle macht bij de koning ligt"],
+ ["l2","begrip","renaissance","wedergeboorte (van de Romeinse cultuur)"],
+ ["l2","begrip","Karolingische renaissance","heropleving van kunst, schrift en onderwijs onder Karel de Grote (8e–9e eeuw)"],
+ ["l2","begrip","paleisscholen","scholen aan het hof waar de elite leerde lezen en schrijven"],
+ ["l2","begrip","Karolingische minuskel","nieuw, duidelijk lettertype – basis van Times New Roman"],
+ ["l2","begrip","capitularia","wetteksten van Karel de Grote"],
+ ["l2","begrip","Vita Karoli","biografie van Karel de Grote, geschreven door Einhard"],
+ ["l2","begrip","Verdrag van Verdun","verdeling van het rijk van Karel de Grote in 3 delen (843)"],
+ ["l2","begrip","primaire bron","bron gemaakt in de tijd zelf"],
+ ["l2","begrip","secundaire bron","bron later gemaakt, door iemand die er niet bij was"],
+ ["l2","begrip","beeldvorming","het beeld dat mensen (later) van iets of iemand hebben"],
+ ["l2","persoon","Clovis","belangrijkste Merovingische koning (481–511), verenigde de Franken en werd christen"],
+ ["l2","persoon","Karel Martel","machtige hofmeier, won de Slag bij Poitiers (732)"],
+ ["l2","persoon","Pepijn de Korte","eerste Karolingische koning (751)"],
+ ["l2","persoon","Karel de Grote","grootste Karolingische vorst, keizer in 800"],
+ ["l2","persoon","Lodewijk de Vrome","zoon van Karel de Grote, erfde het hele rijk in 814"],
+ ["l2","persoon","Childerik III","laatste Merovingische koning, afgezet door Pepijn"],
+ ["l2","persoon","paus Leo III","kroonde Karel de Grote tot keizer"],
+ ["l2","persoon","Gregorius van Tours","schreef over Clovis, twee generaties later (secundaire bron)"],
+ ["l2","persoon","Karel de Kale","kreeg in 843 het westen ➜ later Frankrijk"],
+ ["l2","persoon","Lotharius I","oudste zoon, kreeg in 843 het midden en de keizerstitel"],
+ ["l2","persoon","Lodewijk de Duitser","kreeg in 843 het oosten ➜ later het Heilig Roomse Rijk"],
+ ["l2","datum","481 – 511","Clovis is koning van de Franken"],
+ ["l2","datum","732","Slag bij Poitiers"],
+ ["l2","datum","751","Pepijn de Korte wordt koning: begin van de Karolingers"],
+ ["l2","datum","768","Karel de Grote wordt koning"],
+ ["l2","datum","25 december 800","Karel de Grote wordt tot keizer gekroond"],
+ ["l2","datum","814","Karel de Grote sterft, Lodewijk de Vrome wordt keizer"],
+ ["l2","datum","843","Verdrag van Verdun"],
+ ["l2","datum","8e – 9e eeuw","Karolingische renaissance"],
+ // Les 3
+ ["l3","begrip","Noorman","iemand uit Scandinavië"],
+ ["l3","begrip","Viking","een Noorman die op tocht gaat om te plunderen"],
+ ["l3","begrip","thing","jaarlijkse vergadering van vrije mannen"],
+ ["l3","begrip","jarl","lid van de Vikingadel"],
+ ["l3","begrip","karl","vrije boer, ambachtsman of handelaar bij de Vikingen"],
+ ["l3","begrip","thrall","slaaf, onvrije bij de Vikingen"],
+ ["l3","begrip","standensamenleving","samenleving verdeeld in vaste groepen (standen)"],
+ ["l3","begrip","sociale mobiliteit","de kans om in de samenleving te stijgen of te dalen"],
+ ["l3","begrip","ruileconomie","handel zonder geld, door te ruilen"],
+ ["l3","begrip","drakar","snel Vikingschip, kan ook rivieren op"],
+ ["l3","begrip","expeditie","een reis met een doel (bv. ontdekkingstocht)"],
+ ["l3","begrip","plundertocht","gewapende roofexpeditie"],
+ ["l3","begrip","krijgsgevangenen","mensen die gevangen werden genomen in een oorlog of overval"],
+ ["l3","begrip","Danegeld","afkoopsom die men aan de Vikingen betaalde zodat ze wegbleven"],
+ ["l3","begrip","Danelaw","deel van Engeland waar Vikingwetten golden"],
+ ["l3","begrip","Jorvik","York, de handelsstad van de Vikingen in Engeland"],
+ ["l3","begrip","Great Heathen Army","groot Vikingleger dat in 865 Engeland binnenviel"],
+ ["l3","begrip","mottekasteel","kasteel op een aarden heuvel, gebouwd door lokale heren"],
+ ["l3","begrip","leen","grond die de koning aan een heer geeft om in zijn naam te besturen"],
+ ["l3","begrip","vazal","iemand die trouw zweert aan een heer in ruil voor bescherming"],
+ ["l3","begrip","horigen","boeren die voor een heer werken in ruil voor bescherming"],
+ ["l3","begrip","feodale stelsel","systeem van heren, lenen en vazallen"],
+ ["l3","begrip","runen","het schrift van de Noormannen"],
+ ["l3","begrip","sagen","later opgeschreven Vikingverhalen (deels feit, deels fictie)"],
+ ["l3","begrip","Yggdrasil","de wereldboom die de 9 werelden samenhoudt"],
+ ["l3","begrip","Asgard","de wereld van de goden"],
+ ["l3","begrip","Midgard","de wereld van de mensen"],
+ ["l3","begrip","Walhalla","de zaal van de gesneuvelde helden"],
+ ["l3","begrip","standplaatsgebondenheid","je kijkt naar iets vanuit je eigen positie of achtergrond"],
+ ["l3","persoon","Alfred (van Wessex)","Engelse koning die de Vikingen afkocht met Danegeld"],
+ ["l3","persoon","Guthrun","Vikingleider die de veroverde Engelse gebieden kreeg"],
+ ["l3","persoon","Eric Bloodaxe","Vikingkoning van York; na zijn dood werd Engeland verenigd"],
+ ["l3","persoon","Æthelred II","zwakke Engelse koning die Danegeld betaalde en de Denen liet vermoorden"],
+ ["l3","persoon","Cnut the Great","Vikingkoning van Engeland, Denemarken en Noorwegen"],
+ ["l3","datum","793","Vikingen plunderen Lindisfarne: begin van de Vikingtijd"],
+ ["l3","datum","865","de Great Heathen Army valt Engeland binnen"],
+ ["l3","datum","877","het leen wordt erfelijk: begin van het feodale stelsel"],
+ ["l3","datum","1013","eerste Vikingkoning van Engeland"],
+ ["l3","datum","ca. 1100","einde van de Vikingtijd"]
+],
+
+/* ---------- SORTEREN: items [tekst, kolomnummer] ---------- */
+sorteer:[
+ {id:"s-l1-intern",les:"l1",titel:"Intern of extern?",opdracht:"Waarom viel het West-Romeinse Rijk? Een probleem binnen het rijk (intern) of van buiten (extern)?",
+  kolommen:["Intern","Extern"],
+  items:[["Zwakke keizers",0],["Splitsing van het rijk in twee",0],["Legerleiders willen zelf de macht",0],["Romeinse munten worden minder waard",0],["Onbetrouwbare legioenen",0],["Foederati inhuren om de limes te bewaken",0],["De Hunnen verjagen de Germanen",1],["Klimaatverandering",1],["Hongersnood bij de Germaanse stammen",1],["Druk op de grenzen",1]]},
+ {id:"s-l1-pushpull",les:"l1",titel:"Push of pull? (Germanen)",opdracht:"Waarom trokken de Germanen naar het Romeinse Rijk?",
+  kolommen:["Pushfactor (weg van huis)","Pullfactor (naar Rome)"],
+  items:[["De Hunnen vallen aan",0],["Klimaatverandering",0],["Misoogsten en hongersnood",0],["Bevolkingsgroei",0],["Uitgeputte landbouwgrond",0],["Bescherming door het Romeinse leger",1],["Vruchtbare landbouwgrond",1],["Voedselvoorraden",1],["Handelsnetwerken",1]]},
+ {id:"s-l1-cont",les:"l1",titel:"Blijft het of verandert het?",opdracht:"Wat gebeurde er na de val van het West-Romeinse Rijk?",
+  kolommen:["Continuïteit (blijft)","Discontinuïteit (verandert)"],
+  items:[["Latijn blijft de taal van de Kerk",0],["Romeins recht leeft voort als kerkrecht",0],["De Kerk bewaart Romeinse boeken",0],["Romeinse rondbogen in kerken",0],["Germaans gewoonterecht vervangt het Romeins recht",1],["De geldeconomie verdwijnt: ruilhandel",1],["Dorpen worden autarkisch",1],["Germaanse talen worden de gewone taal",1],["Polytheïsme wint terrein",1]]},
+ {id:"s-l2-legende",les:"l2",titel:"Clovis: legende of realiteit?",opdracht:"Waarom werd Clovis christen? Wat is de legende en wat zijn de echte redenen?",
+  kolommen:["Legende","Echte reden"],
+  items:[["Wodan hielp niet in de oorlog tegen de Alemannen",0],["Hij bad tot de God van zijn vrouw Clothilde",0],["Hij won de veldslag en liet zich dopen",0],["Eén godsdienst geeft eenheid in het rijk",1],["Lijm tussen Gallo-Romeinen en Germanen",1],["Geestelijken kunnen lezen en schrijven en helpen bij het bestuur",1],["Land van heidenen veroveren als ‘verlosser’",1]]},
+ {id:"s-l2-dyn",les:"l2",titel:"Merovingers of Karolingers?",opdracht:"Bij welke dynastie hoort het?",
+  kolommen:["Merovingers","Karolingers"],
+  items:[["Clovis",0],["Childerik III",0],["De vadsige koningen",0],["De Lex Salica wordt opgeschreven",0],["Pepijn de Korte",1],["Karel de Grote",1],["Keizerskroning in 800",1],["Gouwen, marken en zendgraven",1],["Karolingische renaissance",1],["Verdrag van Verdun",1]]},
+ {id:"s-l2-domein",les:"l2",titel:"Karel de Grote: bestuur of cultuur?",opdracht:"Hoort het bij zijn bestuur (politiek) of bij de Karolingische renaissance (cultureel)?",
+  kolommen:["Politiek (bestuur)","Cultureel"],
+  items:[["Gouwen met gouwgraven",0],["Marken aan de grens",0],["Zendgraven als controleurs",0],["Rondreizen van palts naar palts",0],["Centralistisch rijk",0],["Paleisscholen",1],["Karolingische minuskel",1],["De zeven vrije kunsten",1],["Paltskapel in Aken",1],["Vita Karoli",1]]},
+ {id:"s-l3-pushpull",les:"l3",titel:"Push of pull? (Vikingen)",opdracht:"Waarom trokken de Vikingen naar Europa?",
+  kolommen:["Pushfactor (weg uit Scandinavië)","Pullfactor (naar Europa)"],
+  items:[["Weinig landbouwgrond",0],["Bevolkingsgroei",0],["Alleen de oudste zoon erft het land",0],["Ruzies tussen jarls",0],["Betere schepen (drakars)",0],["Europa is verdeeld en onstabiel",1],["Rijke, onbewaakte kloosters",1],["Vruchtbare landbouwgrond",1]]},
+ {id:"s-l3-standen",les:"l3",titel:"Jarl, karl of thrall?",opdracht:"Bij welke stand hoort het?",
+  kolommen:["Jarl","Karl","Thrall"],
+  items:[["Adel",0],["Rijke grondbezitter",0],["Legerleider",0],["Vrije boer",1],["Ambachtsman of handelaar",1],["Grootste groep van de bevolking",1],["Slaaf",2],["Krijgsgevangene",2],["Niet vrij",2]]},
+ {id:"s-l3-domein",les:"l3",titel:"Noormannen: welk domein?",opdracht:"Over welk domein van de Noorman-samenleving gaat het?",
+  kolommen:["Politiek","Economisch","Sociaal","Cultureel"],
+  items:[["De thing",0],["Jarl als lokale leider",0],["Landbouw en veeteelt",1],["Ruileconomie",1],["Handel op markten",1],["Jarls, karls en thralls",2],["Sociale mobiliteit",2],["Positie van de vrouw",2],["Polytheïsme",3],["Walhalla en Yggdrasil",3]]},
+ {id:"s-l3-gevolg",les:"l3",titel:"Gevolg in Engeland of in het Frankische Rijk?",opdracht:"Waar had de komst van de Vikingen dit gevolg?",
+  kolommen:["Engeland","Frankische Rijk"],
+  items:[["Koning Alfred betaalt Danegeld",0],["Danelaw",0],["Jorvik (York) als handelsstad",0],["Woorden als window en cake",0],["Het land wordt verenigd",0],["Lokale heren bouwen mottekastelen",1],["Vrije boeren worden horigen",1],["Het leen wordt erfelijk (877)",1],["Begin van het feodale stelsel",1]]},
+ {id:"s-mix-erf",les:"mix",titel:"Franken of Noormannen?",opdracht:"Vergelijk: hoort het bij de Franken of bij de Noormannen?",
+  kolommen:["Franken","Noormannen"],
+  items:[["Alle zonen erven een gelijk deel",0],["Lex Salica",0],["Hofmeier",0],["Christelijk sinds Clovis",0],["Gouwen en zendgraven",0],["De oudste zoon krijgt het land",1],["De thing",1],["Jarls, karls en thralls",1],["Lang trouw aan de oude goden",1],["Drakars",1]]}
+],
+
+/* ---------- VOLGORDE: items in de JUISTE volgorde ---------- */
+volgorde:[
+ {id:"v-tijdlijn",les:"mix",titel:"De grote tijdlijn",opdracht:"Zet van vroegst naar laatst.",
+  items:["Val van het West-Romeinse Rijk","Clovis wordt koning van de Franken","Slag bij Poitiers","Pepijn de Korte wordt koning","Vikingen plunderen Lindisfarne","Karel de Grote wordt keizer","Verdrag van Verdun","Het leen wordt erfelijk","Einde van de Vikingtijd"],
+  jaren:["476","481","732","751","793","800","843","877","ca. 1100"]},
+ {id:"v-rome",les:"l1",titel:"Hoe viel Rome?",opdracht:"Zet de oorzaak-gevolgketen in de juiste volgorde.",
+  items:["Het klimaat wordt droger op de steppe","De Hunnen zoeken nieuw land","De Hunnen vallen de Germanen aan","De Germanen vluchten naar het Romeinse Rijk","Er komt steeds meer druk op de grenzen","Het West-Romeinse Rijk valt"],
+  jaren:["","","ca. 375","4e–5e eeuw","","476"]},
+ {id:"v-mero",les:"l2",titel:"Van Merovingers naar Karolingers",opdracht:"Hoe kwamen de Karolingers aan de macht?",
+  items:["Childerik wordt de eerste Merovinger","Clovis verenigt de Franken en wordt christen","De koningen worden lui: de vadsige koningen","De hofmeiers krijgen steeds meer macht","Hofmeier Karel Martel wint de Slag bij Poitiers","De paus vraagt Pepijn de Korte om hulp","Pepijn zet Childerik III af en wordt koning"],
+  jaren:["ca. 480","481–511","","","732","","751"]},
+ {id:"v-karel",les:"l2",titel:"Karel de Grote en zijn erfenis",opdracht:"Van alleenheerser tot een verdeeld rijk.",
+  items:["Karel de Grote wordt alleenheerser","Karel helpt de paus tegen de Romeinse adel","Karel wordt tot keizer gekroond","Karel sterft, Lodewijk de Vrome erft alles","De zonen van Lodewijk vechten om de erfenis","Verdrag van Verdun: het rijk in 3"],
+  jaren:["768","eind 8e eeuw","800","814","","843"]},
+ {id:"v-feodaal",les:"l3",titel:"Van Vikingaanval naar feodaal stelsel",opdracht:"Zet de oorzaak-gevolgketen in de juiste volgorde.",
+  items:["Het rijk is verdeeld en de koningen maken ruzie","Vikingen vallen snel aan via de rivieren","De koning is te traag om te helpen","Lokale heren beschermen de mensen met mottekastelen","Arme boeren werken voor een heer in ruil voor bescherming: horigen","Karel de Kale maakt het leen erfelijk","Het feodale stelsel ontstaat"],
+  jaren:["843","","","","","877",""]},
+ {id:"v-engeland",les:"l3",titel:"De Vikingen in Engeland",opdracht:"Zet van vroegst naar laatst.",
+  items:["Plundering van Lindisfarne","De Great Heathen Army valt Engeland binnen","Koning Alfred betaalt Danegeld: Wessex en Danelaw","Eric Bloodaxe sterft: Engeland wordt verenigd","Æthelred II laat de Denen vermoorden","Cnut wordt koning van Engeland"],
+  jaren:["793","865","","954","1002","1013"]}
+],
+
+/* ---------- VERBINDEN: paren [links, rechts] ---------- */
+verbind:[
+ {id:"c-l1-begr",les:"l1",titel:"Begrippen van les 1",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["nomaden","geen vaste woonplaats, trekken rond"],["ruitervolk","reist en vecht te paard"],["foederati","Germanen die de grens bewaken voor Rome"],["limes","de grens van het Romeinse Rijk"],["gewoonterecht","ongeschreven regels, mondeling doorgegeven"],["autarkisch","alles zelf maken wat je nodig hebt"],["Byzantijnse Rijk","het Oost-Romeinse Rijk"]]},
+ {id:"c-l2-pers",les:"l2",titel:"Wie deed wat? (Franken)",opdracht:"Verbind elke persoon met wat hij deed.",
+  paren:[["Clovis","verenigde de Franken en werd christen"],["Karel Martel","won de Slag bij Poitiers"],["Pepijn de Korte","eerste Karolingische koning"],["Karel de Grote","keizer in 800"],["Lodewijk de Vrome","erfde het hele rijk in 814"],["Childerik III","laatste Merovingische koning"],["paus Leo III","kroonde Karel tot keizer"]]},
+ {id:"c-l2-bestuur",les:"l2",titel:"Het bestuur van Karel de Grote",opdracht:"Verbind elk woord met de juiste uitleg.",
+  paren:[["gouw","bestuurlijk gebied, zoals een provincie"],["gouwgraaf","bestuurt een gouw"],["mark","extra beschermd grensgebied"],["markgraaf","bestuurt een mark en dient in het leger"],["zendgraaf","controleert de graven voor de koning"],["palts","tijdelijke verblijfplaats van de koning"],["hertog","bestuurder en legeraanvoerder"]]},
+ {id:"c-l2-verdun",les:"l2",titel:"Verdrag van Verdun: wie krijgt wat?",opdracht:"Verbind elke zoon met zijn deel van het rijk.",
+  paren:[["Karel de Kale","het westen ➜ later Frankrijk"],["Lotharius I","het midden + de keizerstitel"],["Lodewijk de Duitser","het oosten ➜ later Heilig Roomse Rijk"]]},
+ {id:"c-l2-bron",les:"l2",titel:"Bronnen en boeken",opdracht:"Verbind elke bron of elk boek met de juiste uitleg.",
+  paren:[["Gregorius van Tours","schreef over Clovis, twee generaties later"],["Einhard","schreef de Vita Karoli"],["Lex Salica","wetboek van de Franken"],["capitularia","wetteksten van Karel de Grote"],["rijksannalen","geschiedenis van het Frankische Rijk"],["Karolingische minuskel","duidelijk lettertype, basis van Times New Roman"]]},
+ {id:"c-l3-begr",les:"l3",titel:"Vikingwoorden",opdracht:"Verbind elk woord met de juiste uitleg.",
+  paren:[["thing","vergadering van vrije mannen"],["drakar","snel Vikingschip"],["Danegeld","geld zodat de Vikingen wegblijven"],["Danelaw","deel van Engeland met Vikingwetten"],["runen","het schrift van de Noormannen"],["sagen","later opgeschreven Vikingverhalen"],["Walhalla","zaal voor gesneuvelde helden"]]},
+ {id:"c-l3-pers",les:"l3",titel:"Wie deed wat? (Vikingen)",opdracht:"Verbind elke persoon met wat hij deed.",
+  paren:[["Alfred","Engelse koning die Danegeld betaalde"],["Guthrun","Vikingleider die veroverde Engelse gebieden kreeg"],["Eric Bloodaxe","na zijn dood werd Engeland verenigd"],["Æthelred II","zwakke koning die de Denen liet vermoorden"],["Cnut the Great","koning van Engeland, Denemarken en Noorwegen"]]},
+ {id:"c-l3-feod",les:"l3",titel:"Het feodale stelsel",opdracht:"Verbind elk begrip met de juiste uitleg.",
+  paren:[["leen","grond die de koning aan een heer geeft"],["vazal","zweert trouw aan een heer voor bescherming"],["mottekasteel","kasteel op een aarden heuvel"],["horigen","boeren die voor een heer werken voor bescherming"],["feodale stelsel","systeem van heren, lenen en vazallen"]]},
+ {id:"c-mix-jaar",les:"mix",titel:"Jaartal en gebeurtenis",opdracht:"Verbind elk jaartal met wat er toen gebeurde.",
+  paren:[["476","val van het West-Romeinse Rijk"],["732","Slag bij Poitiers"],["793","plundering van Lindisfarne"],["800","Karel de Grote wordt keizer"],["843","Verdrag van Verdun"],["877","het leen wordt erfelijk"],["ca. 1100","einde van de Vikingtijd"]]}
+],
+
+/* ---------- MEERKEUZE: [les, vraag, opties, index juist, uitleg] – eerste optie = juist, wordt geschud ---------- */
+mc:[
+ ["l1","Viel het West-Romeinse Rijk plots, in één keer, in 476?",["Waar","Niet waar"],1,"Het rijk ging eeuwenlang langzaam achteruit: een geleidelijk proces. 476 is het jaar waarin de laatste keizer werd afgezet."],
+ ["l1","Welke van deze is een externe factor?",["Klimaatverandering","Zwakke keizers","Munten worden minder waard","Splitsing van het rijk"],0,"Extern = van buiten het rijk. De andere drie zijn problemen binnen het rijk."],
+ ["l1","Waarom waren de Hunnen zo sterk?",["Ze waren een ruitervolk dat te paard vocht","Ze hadden de beste schepen","Ze waren christenen","Ze woonden in grote steden"],0,"De Hunnen waren nomaden en een ruitervolk."],
+ ["l1","Wat is een pullfactor?",["Een reden om ergens naartoe te trekken","Een reden om weg te gaan","Een oorlog tussen twee volkeren","Een Romeinse belasting"],0,"Pull = trekken. Bv. vruchtbare grond trekt mensen aan."],
+ ["l1","Hongersnood was voor de Germanen een …",["pushfactor","pullfactor"],0,"Hongersnood duwt je weg uit je gebied: push."],
+ ["l1","Welke taal bleef de taal van de Kerk?",["Latijn","Grieks","Frans","Germaans"],0,"Het Latijn is een voorbeeld van continuïteit."],
+ ["l1","Wat kwam in de plaats van het geschreven Romeins recht?",["Germaans gewoonterecht","Het kerkrecht voor iedereen","De Lex Romana","Helemaal geen regels"],0,"Gewoonterecht = ongeschreven regels die mondeling worden doorgegeven."],
+ ["l1","Na 476 bleef het Oost-Romeinse (Byzantijnse) Rijk nog lang bestaan.",["Waar","Niet waar"],0,"Het Byzantijnse Rijk bleef bestaan tot 1455 (volgens je cursus)."],
+ ["l1","Waarom worden in België twee soorten talen gesproken?",["België ligt op de grens tussen Romaanse en Germaanse talen","De Vikingen brachten het Frans mee","Karel de Grote verdeelde België","Door de Hunnen"],0,"In het zuiden bleef het Latijn sterker (Romaanse talen), in het noorden niet: de taalgrens."],
+ ["l2","Wie was de belangrijkste koning van de Merovingers?",["Clovis","Karel de Grote","Pepijn de Korte","Karel Martel"],0,"Clovis (481–511) verenigde de Franken en werd christen."],
+ ["l2","Volgens de legende werd Clovis christen omdat …",["de God van zijn vrouw hem hielp winnen","de paus hem dat beval","hij in Rome woonde","Wodan het hem aanraadde"],0,"In de oorlog tegen de Alemannen hielp Wodan niet; de God van Clothilde wel (volgens de legende)."],
+ ["l2","Gregorius van Tours schreef twee generaties na Clovis. Zijn tekst is dus een …",["secundaire bron","primaire bron"],0,"Hij was er zelf niet bij en gebruikte soms geruchten."],
+ ["l2","Was iedereen gelijk voor de Lex Salica?",["Neen, een Frank beroven kostte meer dan een Romein beroven","Ja, iedereen betaalde dezelfde boete","Neen, Romeinen kregen lagere boetes als dader","Ja, want het was Romeins recht"],0,"Een Frank beroven: 62,5 goudstukken. Een Romein beroven: maar 30."],
+ ["l2","Wat bepaalt de Salische erfwet?",["Alleen zonen erven, allemaal een gelijk deel","De oudste zoon krijgt alles","Dochters en zonen erven evenveel","De paus kiest de nieuwe koning"],0,"Daardoor werd het rijk telkens verdeeld: het belangrijkste verband van het hoofdstuk!"],
+ ["l2","Waarom noemt men de laatste Merovingers de ‘vadsige koningen’?",["Ze waren lui en lieten het werk aan de hofmeier over","Ze aten te veel","Ze vochten te veel oorlogen","Ze waren nog geen christenen"],0,"Vadsig = lui. De hofmeier kreeg zo alle macht."],
+ ["l2","Wat was een hofmeier oorspronkelijk?",["De belangrijkste dienaar van de koning","Een Vikingleider","Een bisschop","Een boer op een domein"],0,"Hij beheerde de bezittingen van de koning en kreeg stap voor stap alle macht."],
+ ["l2","Waarom is het gebruik van de Slag bij Poitiers door extreemrechtse bewegingen mythevorming?",["Ze geven de slag een nieuwe betekenis (‘Europa tegen de islam’) die niet klopt met wat er toen gebeurde","De slag heeft nooit plaatsgevonden","De Arabieren wonnen de slag","Karel de Grote was erbij"],0,"Karel Martel verdedigde zijn land tegen een buitenlands leger, niet ‘tegen een godsdienst’."],
+ ["l2","Hoe werd Pepijn de Korte koning?",["Hij hielp de paus, en in ruil mocht hij koning worden","Hij won de Slag bij Poitiers","Hij erfde de troon van Clovis","De Vikingen kozen hem"],0,"Koning helpt paus, paus helpt koning: een patroon dat steeds terugkomt."],
+ ["l2","Wat deed een zendgraaf?",["De graven controleren voor de koning","Brieven rondbrengen","Een grensgebied verdedigen","Boeken overschrijven in de abdij"],0,"De zendgraaf werd door de koning ‘gezonden’ om te controleren."],
+ ["l2","Het rijk van Karel de Grote was een centralistisch rijk.",["Waar","Niet waar"],0,"Alle macht lag bij de koning."],
+ ["l2","Wat betekent ‘renaissance’?",["Wedergeboorte","Verovering","Verdeling","Bekering"],0,"Karel wilde de Romeinse cultuur laten herleven."],
+ ["l2","Wanneer werd Karel de Grote tot keizer gekroond?",["25 december 800","732","843","476"],0,"Op kerstdag 800, door paus Leo III."],
+ ["l2","Wat was de aanleiding van het Verdrag van Verdun?",["De zonen van Lodewijk de Vrome vochten om de erfenis","De Vikingen vielen Parijs aan","De paus wilde het rijk verdelen","De Arabieren veroverden Spanje"],0,"Door de Salische erfwet wilden alle zonen een deel: burgeroorlog ➜ Verdun (843)."],
+ ["l2","Wat werd het deel van Karel de Kale later?",["Frankrijk","Duitsland","Italië","Engeland"],0,"Karel de Kale kreeg het westen."],
+ ["l2","Karel de Grote noemde zichzelf al ‘vader van Europa’.",["Waar","Niet waar"],1,"Dat beeld kwam pas later. Mensen geven het verleden betekenis vanuit hun eigen tijd (beeldvorming)."],
+ ["l3","Wat is het verschil tussen een Noorman en een Viking?",["Een Viking is een Noorman die gaat plunderen","Een Noorman is een Viking die gaat plunderen","Er is geen verschil","Vikingen komen uit Frankrijk"],0,"Alle Vikingen zijn Noormannen, maar niet alle Noormannen zijn Vikingen."],
+ ["l3","Wat was de thing?",["Een vergadering van vrije mannen","Een Vikingschip","Een Noorse god","Een belasting"],0,"Op de thing maakte men wetten en loste men ruzies op."],
+ ["l3","Wie waren de thralls?",["De onvrijen: slaven en krijgsgevangenen","De adel","De vrije boeren","De priesters"],0,"Jarls = adel, karls = vrij, thralls = onvrij."],
+ ["l3","Wat is sociale mobiliteit?",["De kans om in de samenleving te stijgen of te dalen","Met de boot reizen","Verhuizen naar een ander land","Handel drijven zonder geld"],0,"Bv. een karl kon jarl worden na een rijke buit."],
+ ["l3","Waarom gingen vooral jongere zonen op Vikingtocht?",["De oudste zoon kreeg het land, zij niet","Ze waren sterker","De jarl verbood oudere zonen te gaan","Ze moesten de paus helpen"],0,"Het erfrecht was een pushfactor."],
+ ["l3","Waarom vielen de Vikingen graag kloosters aan?",["Kloosters waren rijk en niet bewaakt","Ze wilden christen worden","Er woonden veel soldaten","Kloosters lagen altijd op een berg"],0,"Christenen durfden geen klooster aan te vallen; de Vikingen wel."],
+ ["l3","In welk jaar plunderden de Vikingen Lindisfarne?",["793","843","476","1100"],0,"Het begin van de Vikingtijd."],
+ ["l3","Wat is Danegeld?",["Geld dat men aan de Vikingen betaalde zodat ze wegbleven","Het geld van Denemarken","Een boete in de Lex Salica","Een belasting voor de Kerk"],0,"Koning Alfred betaalde Danegeld."],
+ ["l3","Waarom konden de Vikingen het Frankische Rijk zo makkelijk aanvallen?",["Het rijk was verdeeld en de koningen maakten ruzie","De Franken hadden geen leger","De Franken waren bondgenoten van de Vikingen","De Vikingen hadden betere paarden"],0,"Salische erfwet ➜ verdeeld rijk ➜ zwak ➜ makkelijk doelwit."],
+ ["l3","Wie bouwden mottekastelen om de mensen te beschermen?",["Lokale heren","De paus","De Vikingen","Karel de Grote"],0,"De koning was te traag; lokale heren werden zo machtiger."],
+ ["l3","Waarom geven de bronnen van monniken een eenzijdig beeld van de Vikingen?",["De monniken waren de slachtoffers van de Vikingen","De monniken konden niet schrijven","De monniken waren zelf Vikingen","Monniken schreven alleen over Rome"],0,"Dat heet standplaatsgebondenheid: je kijkt vanuit je eigen positie."],
+ ["l3","Vikingen waren alleen maar plunderaars.",["Waar","Niet waar"],1,"Archeologie toont dat ze ook boeren, handelaars, ontdekkers en kunstenaars waren. Het beeld van alleen plunderaars is mythevorming."],
+ ["l3","Welk Engels woord komt van de Vikingen?",["window","castle","school","church"],0,"Van het Oudnoorse ‘vindauga’ = wind-oog."],
+ ["l3","Waardoor kwam er rond 1100 een einde aan de Vikingtijd?",["Kerstening en betere verdediging","Een grote overstroming","Karel de Grote versloeg hen","Het Verdrag van Verdun"],0,"Daarna versmolten ze met de plaatselijke bevolking."]
+],
+
+/* ---------- GATENTEKST: {woord} = gat; extra = afleiders ---------- */
+gaten:[
+ {id:"g-l1",les:"l1",titel:"Hoe viel het West-Romeinse Rijk?",
+  tekst:"Het West-Romeinse Rijk viel niet plots, maar {geleidelijk}. Door {klimaatverandering} kwamen er misoogsten en honger bij de {Germaanse stammen}. Ook de {Hunnen} verjoegen hen. Zo ontstond een grote {migratie} naar het Romeinse Rijk. Na de val nam de {handel} sterk af en verdween het geld. Het {christendom} verloor tijdelijk invloed, en het Romeins recht werd vervangen door het {Germaans gewoonterecht}.",
+  extra:["Vikingen","plots","Lex Salica"]},
+ {id:"g-l2",les:"l2",titel:"De Franken",
+  tekst:"De eerste Frankische koningsfamilie waren de {Merovingers}. De belangrijkste koning was {Clovis}, die christen werd. Hij liet het Germaanse recht opschrijven in de {Lex Salica}. Later werden de koningen lui en kreeg de {hofmeier} alle macht. {Karel Martel} won in 732 de Slag bij Poitiers. {Pepijn de Korte} werd de eerste Karolinger. {Karel de Grote} werd in 800 tot {keizer} gekroond. Door de Salische erfwet werd het rijk in 843 verdeeld met het {Verdrag van Verdun}.",
+  extra:["Vikingen","Lodewijk de Vrome","jarl"]},
+ {id:"g-l2b",les:"l2",titel:"Het bestuur van Karel de Grote",
+  tekst:"Het rijk was verdeeld in {gouwen}, bestuurd door een {gouwgraaf}. Een grensgebied heette een {mark}, met aan het hoofd een {markgraaf}. {Zendgraven} controleerden of alles goed verliep. Karel reisde rond van {palts} naar palts. Omdat alle macht bij hem lag, noemen we het een {centralistisch} rijk.",
+  extra:["hofmeier","thing","jarl"]},
+ {id:"g-l3",les:"l3",titel:"De invloed van de Vikingen",
+  tekst:"Vanaf 793 gingen de {Vikingen} op {plundertochten} in Europa, maar ze deden ook aan {handel}. In {Engeland} veroverden ze een groot gebied: de Danelaw. In het {Frankische Rijk} was de koning te traag om te helpen. Lokale heren beschermden de mensen met {mottekastelen}. Toen het leen erfelijk werd, ontstond het {feodale stelsel}.",
+  extra:["Verdrag van Verdun","ruilhandel","Lex Salica"]}
+]
+}];
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+const app = document.getElementById("app");
+const KEY = "geschiedenis-oefenen-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
+store.best = store.best || {}; store.known = store.known || {};
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+// Normaliseer data
+HOOFDSTUKKEN.forEach(H => {
+  H.kaarten = H.kaarten.map(([les, t, v, a]) => ({les, t, v, a, id: H.id + "|" + v}));
+  H.mc = H.mc.map(([les, v, o, a, u]) => ({les, v, o, a, u}));
+  H.sorteer.forEach(s => s.items = s.items.map(([t, k], i) => ({t, k, i})));
+});
+
+let H = HOOFDSTUKKEN[0];
+let les = "alle";
+let act = {};
+const inItem = x => les === "alle" || x.les === les;
+const inSet = s => les === "alle" || s.les === les;
+const lesNaam = id => id === "mix" ? "Hele hoofdstuk" : (H.lessen.find(l => l.id === id) || {}).kort || "";
+
+app.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const f = act[el.dataset.act];
+  if (f) f(el.dataset, el);
+});
+app.addEventListener("dragstart", e => { const el = e.target.closest("[data-drag]"); if (el && act.dragstart) act.dragstart(el.dataset); });
+app.addEventListener("dragover", e => { if (e.target.closest("[data-drop]")) e.preventDefault(); });
+app.addEventListener("drop", e => { const el = e.target.closest("[data-drop]"); if (el && act.drop) { e.preventDefault(); act.drop(el.dataset); } });
+document.addEventListener("keydown", e => { if (act.key) act.key(e); });
+
+function view(html, scroll){ app.innerHTML = html; if (scroll) window.scrollTo(0, 0); }
+function shell(title, sub, body){
+  return `<header class="bar"><button class="back" data-act="back" aria-label="Terug">← Terug</button><div><h1>${esc(title)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}</div></header>${body}`;
+}
+function badge(id){
+  const b = store.best[id];
+  if (b === undefined) return `<span class="badge">nieuw</span>`;
+  return `<span class="badge ${b >= 90 ? "ok" : "mid"}">${b === 100 ? "★ " : ""}${b}%</span>`;
+}
+
+const TYPES = [
+  {id:"kaarten", naam:"Flashcards", ico:"🃏", uitleg:"Begrippen, personen en jaartallen"},
+  {id:"sorteer", naam:"Sorteren", ico:"🗂️", uitleg:"Leg elk kaartje in de juiste kolom"},
+  {id:"volgorde", naam:"Volgorde", ico:"🔢", uitleg:"Zet in de juiste volgorde"},
+  {id:"verbind", naam:"Verbinden", ico:"🔗", uitleg:"Zoek wat bij elkaar hoort"},
+  {id:"mc", naam:"Meerkeuze", ico:"✅", uitleg:"Kies het juiste antwoord, met uitleg"},
+  {id:"gaten", naam:"Gatentekst", ico:"✏️", uitleg:"Vul de kernwoorden in"},
+  {id:"toets", naam:"Mini-toets", ico:"🎯", uitleg:"10 vragen door elkaar, met score"}
+];
+
+/* ---------------- HOME ---------------- */
+function home(){
+  const chips = [["alle","Alles"], ...H.lessen.map(l => [l.id, l.kort])]
+    .map(([id, n]) => `<button class="chip ${les === id ? "on" : ""}" data-act="les" data-id="${id}">${esc(n)}</button>`).join("");
+  const tiles = TYPES.map(T => {
+    let meta = "", prog = "";
+    if (T.id === "kaarten") {
+      const c = H.kaarten.filter(inItem); const k = c.filter(x => store.known[x.id]).length;
+      meta = `${c.length} kaarten`; prog = `${k}/${c.length} gekend`;
+    } else if (T.id === "mc") {
+      const n = H.mc.filter(inItem).length; meta = `${n} vragen`;
+      const b = store.best["mc|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else if (T.id === "toets") {
+      meta = "alles door elkaar"; const b = store.best["toets|" + H.id + "|" + les]; prog = b !== undefined ? `beste: ${b}%` : "";
+    } else {
+      const s = H[T.id].filter(inSet); const d = s.filter(x => store.best[x.id] !== undefined).length;
+      meta = `${s.length} oefeningen`; prog = `${d}/${s.length} gedaan`;
+    }
+    return `<button class="tile" data-act="open" data-type="${T.id}"><span class="ico">${T.ico}</span><b>${T.naam}</b><span class="meta">${T.uitleg} · ${meta}</span>${prog ? `<span class="prog">${prog}</span>` : ""}</button>`;
+  }).join("");
+  const sel = HOOFDSTUKKEN.length > 1
+    ? `<select data-hfd aria-label="Hoofdstuk">${HOOFDSTUKKEN.map(h => `<option value="${h.id}" ${h === H ? "selected" : ""}>${esc(h.titel)}</option>`).join("")}</select>` : "";
+  view(`<div class="top"><div><h1>Geschiedenis oefenen</h1><p class="sub">${esc(H.titel)}</p></div>${sel}</div>
+    <div class="chips">${chips}</div><div class="tiles">${tiles}</div>
+    <footer><span>Je vooruitgang wordt bewaard op dit toestel.</span><button data-act="reset">Vooruitgang wissen</button></footer>`, true);
+  const s = app.querySelector("[data-hfd]");
+  if (s) s.onchange = () => { H = HOOFDSTUKKEN.find(h => h.id === s.value); les = "alle"; home(); };
+  act = {
+    les: d => { les = d.id; home(); },
+    open: d => {
+      if (d.type === "kaarten") return kaarten();
+      if (d.type === "mc") return meerkeuze();
+      if (d.type === "toets") return toets();
+      setList(d.type);
+    },
+    reset: () => { if (confirm("Alle vooruitgang wissen?")) { store = {best:{}, known:{}}; save(); home(); } }
+  };
+}
+
+/* ---------------- LIJST VAN OEFENINGEN ---------------- */
+function setList(type){
+  const T = TYPES.find(t => t.id === type);
+  const sets = H[type].filter(inSet);
+  const items = sets.map(s => `<button class="item" data-act="start" data-id="${s.id}"><span><b>${esc(s.titel)}</b><small>${esc(lesNaam(s.les))}</small></span>${badge(s.id)}</button>`).join("");
+  view(shell(T.naam, T.uitleg, `<div class="list">${items || '<p class="empty">Nog geen oefeningen voor deze les.</p>'}</div>`), true);
+  const starters = {sorteer, volgorde, verbind, gaten};
+  act = { back: home, start: d => starters[type](H[type].find(s => s.id === d.id), () => setList(type)) };
+}
+
+/* ---------------- RESULTAAT ---------------- */
+function resultaat(title, pct, extra, retry, back){
+  const cls = pct >= 90 ? "ok" : pct >= 60 ? "mid" : "low";
+  const msg = pct === 100 ? "Perfect! 🎉" : pct >= 90 ? "Heel goed! 💪" : pct >= 60 ? "Goed bezig. Oefen de fouten nog eens." : "Lees dit stuk nog eens na in de leestekst en probeer opnieuw.";
+  view(shell(title, "", `<div class="result"><div class="score ${cls}">${pct}%</div><p class="msg">${msg}</p>${extra || ""}
+    <div class="row center"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`), true);
+  act = {retry, back};
+}
+
+/* ---------------- FLASHCARDS ---------------- */
+function kaarten(){
+  let filter = "alle", omgekeerd = false, alleenNieuw = false;
+  let queue = [], flipped = false, total = 0, gekend = 0;
+  function build(){
+    let c = H.kaarten.filter(inItem).filter(k => filter === "alle" || k.t === filter);
+    if (alleenNieuw) c = c.filter(k => !store.known[k.id]);
+    queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+  }
+  const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
+  function render(){
+    const fchips = [["alle","Alles"],["begrip","Begrippen"],["persoon","Personen"],["datum","Jaartallen"]]
+      .map(([id, n]) => `<button class="toggle ${filter === id ? "on" : ""}" data-act="filter" data-id="${id}">${n}</button>`).join("");
+    const opts = `<div class="opts">${fchips}<button class="toggle ${omgekeerd ? "on" : ""}" data-act="omk">⇄ Omgekeerd</button><button class="toggle ${alleenNieuw ? "on" : ""}" data-act="nieuw">Alleen nog niet gekend</button></div>`;
+    if (!queue.length) {
+      view(shell("Flashcards", lesNaam(les) || "Alles", opts + `<div class="result"><div class="score ok">${total ? "Klaar!" : "—"}</div><p class="msg">${total ? `Je hebt alle ${total} kaarten doorlopen.` : "Geen kaarten met deze keuze."}</p><div class="row center"><button class="btn primary" data-act="again">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`));
+      return;
+    }
+    const k = queue[0];
+    const voor = omgekeerd ? k.a : k.v, achter = omgekeerd ? k.v : k.a;
+    view(shell("Flashcards", lesNaam(les) || "Alles", opts +
+      `<div class="counter"><span>Nog ${queue.length} kaarten</span><span>✓ ${gekend} gekend</span></div>
+      <button class="flash" data-act="flip" aria-live="polite"><span class="kind">${typeNaam[k.t]}</span>
+        <div class="front">${esc(voor)}</div>${flipped ? `<div class="backside">${esc(achter)}</div>` : `<span class="hint">Tik om om te draaien (spatie)</span>`}</button>
+      ${flipped ? `<div class="row center"><button class="btn bad" data-act="nog">✗ Nog niet</button><button class="btn good" data-act="ok">✓ Kende ik</button></div>` : ""}`));
+  }
+  function answer(ok){
+    const k = queue.shift();
+    store.known[k.id] = ok; save();
+    if (ok) gekend++; else queue.splice(Math.min(3, queue.length), 0, k);
+    flipped = false; render();
+  }
+  build(); render(); window.scrollTo(0, 0);
+  act = {
+    back: home,
+    flip: () => { flipped = !flipped; render(); },
+    ok: () => answer(true), nog: () => answer(false),
+    filter: d => { filter = d.id; build(); render(); },
+    omk: () => { omgekeerd = !omgekeerd; flipped = false; render(); },
+    nieuw: () => { alleenNieuw = !alleenNieuw; build(); render(); },
+    again: () => { build(); render(); },
+    key: e => {
+      if (!queue.length) return;
+      if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (flipped && e.key === "ArrowRight") answer(true);
+      else if (flipped && e.key === "ArrowLeft") answer(false);
+    }
+  };
+}
+
+/* ---------------- SORTEREN ---------------- */
+function sorteer(set, back){
+  let pool, placed, sel, fout, msg, flash;
+  function reset(){ pool = shuffle(set.items); placed = set.kolommen.map(() => []); sel = null; fout = new Set(); msg = ""; flash = null; }
+  function render(){
+    if (!pool.length) return finish();
+    const chips = pool.map(it => `<button class="card-chip ${sel === it.i ? "sel" : ""} ${fout.has(it.i) ? "wasbad" : ""}" draggable="true" data-drag data-act="pick" data-i="${it.i}">${esc(it.t)}</button>`).join("");
+    const cols = set.kolommen.map((k, ci) => `<button class="col ${sel !== null ? "armed" : ""} ${flash && flash.k === ci ? flash.cls : ""}" data-drop data-act="drop" data-k="${ci}"><h3>${esc(k)}</h3>${placed[ci].map(it => `<span class="card-chip placed">${esc(it.t)}</span>`).join("")}</button>`).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik op een kaartje en dan op de juiste kolom (op een computer kun je ook slepen).</small></div>
+      <div class="pool">${chips}</div><div class="msg ${msg.cls || ""}">${esc(msg.t || "")}</div><div class="cols">${cols}</div>`));
+    flash = null;
+  }
+  function drop(k){
+    if (sel === null) { msg = {t:"Tik eerst op een kaartje.", cls:"bad"}; return render(); }
+    const it = pool.find(x => x.i === sel);
+    if (it.k === k) { placed[k].push(it); pool = pool.filter(x => x !== it); msg = {t:"Juist! ✓", cls:"good"}; flash = {k, cls:"flash-good"}; }
+    else { fout.add(it.i); msg = {t:`Niet juist: „${it.t}” hoort niet bij ${set.kolommen[k]}. Probeer opnieuw.`, cls:"bad"}; flash = {k, cls:"flash-bad"}; }
+    sel = null; render();
+  }
+  function finish(){
+    const n = set.items.length, pct = Math.round((n - fout.size) / n * 100);
+    saveBest(set.id, pct);
+    const wrong = set.items.filter(it => fout.has(it.i));
+    const extra = wrong.length ? `<div class="review"><p><b style="color:inherit">Hier vergiste je je eerst:</b></p>${wrong.map(it => `<div>${esc(it.t)} ➜ <b>${esc(set.kolommen[it.k])}</b></div>`).join("")}</div>` : "";
+    resultaat(set.titel, pct, extra, () => { reset(); render(); bind(); }, back);
+  }
+  function bind(){
+    act = {
+      back,
+      pick: d => { const i = +d.i; sel = sel === i ? null : i; msg = ""; render(); },
+      drop: d => drop(+d.k),
+      dragstart: d => { if (d.i !== undefined) sel = +d.i; }
+    };
+  }
+  reset(); render(); bind(); window.scrollTo(0, 0);
+}
+
+/* ---------------- VOLGORDE ---------------- */
+function volgorde(set, back){
+  let pool, ans, checked, toon;
+  function reset(){
+    const idx = set.items.map((_, i) => i);
+    do { pool = shuffle(idx); } while (pool.every((v, i) => v === i) && idx.length > 1);
+    ans = []; checked = false; toon = false;
+  }
+  function render(){
+    const seq = ans.map((v, pos) => {
+      const st = checked ? (v === pos ? "right" : "wrong") : "";
+      const yr = checked && set.jaren && set.jaren[v] ? `<span class="yr">${esc(set.jaren[v])}</span>` : "";
+      return `<button class="card-chip ${st}" data-act="unpick" data-pos="${pos}">${esc(set.items[v])}${yr}</button>`;
+    }).join("") || `<span class="empty">Tik hieronder op wat eerst komt…</span>`;
+    const poolHtml = pool.map(v => `<button class="card-chip" data-act="pick" data-v="${v}">${esc(set.items[v])}</button>`).join("");
+    let bottom = "";
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${pool.length ? "disabled" : ""}>Controleer</button>${ans.length ? `<button class="btn" data-act="clear">Leegmaken</button>` : ""}</div>`;
+    else {
+      const goed = ans.filter((v, p) => v === p).length;
+      bottom = `<div class="msg ${goed === ans.length ? "good" : "bad"}">${goed} van de ${ans.length} op de juiste plaats.</div>
+        ${toon ? `<div class="review">${set.items.map((t, i) => `<div style="border-left-color:var(--good)">${i + 1}. ${esc(t)}${set.jaren && set.jaren[i] ? ` <b>(${esc(set.jaren[i])})</b>` : ""}</div>`).join("")}</div>` : ""}
+        <div class="row">${goed < ans.length && !toon ? `<button class="btn" data-act="toon">Toon juiste volgorde</button>` : ""}<button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}</div><div class="seq">${seq}</div>${pool.length ? `<div class="pool">${poolHtml}</div>` : ""}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    pick: d => { if (checked) return; const v = +d.v; pool = pool.filter(x => x !== v); ans.push(v); render(); },
+    unpick: d => { if (checked) return; const v = ans.splice(+d.pos, 1)[0]; pool.push(v); render(); },
+    clear: () => { pool = pool.concat(ans); ans = []; render(); },
+    check: () => { checked = true; saveBest(set.id, Math.round(ans.filter((v, p) => v === p).length / ans.length * 100)); render(); },
+    toon: () => { toon = true; render(); },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- VERBINDEN ---------------- */
+function verbind(set, back){
+  let L, R, selL, selR, done, fout, bad;
+  function reset(){ const idx = set.paren.map((_, i) => i); L = shuffle(idx); R = shuffle(idx); selL = selR = null; done = new Set(); fout = 0; bad = null; }
+  function render(){
+    if (done.size === set.paren.length) return finish();
+    const side = (arr, s, sel, act) => arr.map(i => {
+      const isDone = done.has(i);
+      const cls = isDone ? "done" : (sel === i ? "sel" : "") + (bad && bad[s] === i ? " flash-bad" : "");
+      return `<button class="card-chip ${cls}" data-act="${act}" data-i="${i}" ${isDone ? "disabled" : ""}>${esc(set.paren[i][s])}</button>`;
+    }).join("");
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">${esc(set.opdracht)}<br><small>Tik links en dan rechts (of omgekeerd).</small></div>
+      <div class="counter"><span>${done.size}/${set.paren.length} verbonden</span><span>${fout ? `✗ ${fout} fout` : ""}</span></div>
+      <div class="match"><div class="side">${side(L, 0, selL, "l")}</div><div class="side">${side(R, 1, selR, "r")}</div></div>`));
+    bad = null;
+  }
+  function attempt(){
+    if (selL === null || selR === null) return render();
+    if (selL === selR) done.add(selL); else { fout++; bad = [selL, selR]; }
+    selL = selR = null; render();
+  }
+  function finish(){
+    const n = set.paren.length, pct = Math.max(0, Math.round((n - fout) / n * 100));
+    saveBest(set.id, pct);
+    const extra = `<div class="review">${set.paren.map(p => `<div style="border-left-color:var(--good)">${esc(p[0])} ➜ <b>${esc(p[1])}</b></div>`).join("")}</div>`;
+    resultaat(set.titel, pct, (fout ? `<p>${fout} keer fout verbonden.</p>` : "") + extra, () => { reset(); bindV(); render(); }, back);
+  }
+  function bindV(){
+    act = {
+      back,
+      l: d => { selL = selL === +d.i ? null : +d.i; attempt(); },
+      r: d => { selR = selR === +d.i ? null : +d.i; attempt(); }
+    };
+  }
+  reset(); bindV(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- MEERKEUZE ---------------- */
+function prepQ(q){
+  if (q.o[0] === "Waar") return {...q, opts: q.o, ans: q.a};
+  const idx = shuffle(q.o.map((_, i) => i));
+  return {...q, opts: idx.map(i => q.o[i]), ans: idx.indexOf(q.a)};
+}
+function meerkeuze(){
+  const id = "mc|" + H.id + "|" + les;
+  let qs, n, goed, chosen, wrong;
+  function reset(){ qs = shuffle(H.mc.filter(inItem)).slice(0, 15).map(prepQ); n = 0; goed = 0; chosen = null; wrong = []; }
+  function render(){
+    if (n >= qs.length) {
+      const pct = Math.round(goed / qs.length * 100); saveBest(id, pct);
+      const extra = wrong.length ? `<div class="review">${wrong.map(q => `<div>${esc(q.v)}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("")}</div>` : "";
+      return resultaat("Meerkeuze", pct, `<p>${goed} van de ${qs.length} juist.</p>` + extra, () => { reset(); bindM(); render(); }, home);
+    }
+    const q = qs[n];
+    const btns = q.opts.map((o, i) => {
+      let cls = "";
+      if (chosen !== null) { if (i === q.ans) cls = "right"; else if (i === chosen) cls = "wrong"; }
+      return `<button class="${cls}" data-act="kies" data-i="${i}" ${chosen !== null ? "disabled" : ""}>${esc(o)}</button>`;
+    }).join("");
+    view(shell("Meerkeuze", lesNaam(les) || "Alles", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span><span>✓ ${goed}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${btns}</div>
+      ${chosen !== null ? `<div class="uitleg">${chosen === q.ans ? "✓ Juist! " : "✗ Niet juist. "}${esc(q.u)}</div><div class="row"><button class="btn primary" data-act="next">Volgende →</button></div>` : ""}</div>`));
+  }
+  function bindM(){
+    act = {
+      back: home,
+      kies: d => { if (chosen !== null) return; chosen = +d.i; const q = qs[n]; if (chosen === q.ans) goed++; else wrong.push(q); render(); },
+      next: () => { n++; chosen = null; render(); window.scrollTo(0, 0); },
+      key: e => { if (chosen !== null && e.key === "Enter") { n++; chosen = null; render(); } }
+    };
+  }
+  reset(); bindM(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- GATENTEKST ---------------- */
+function gaten(set, back){
+  const parts = set.tekst.split(/\{([^}]+)\}/);
+  const answers = parts.filter((_, i) => i % 2 === 1);
+  let bank, fill, selGap, checked;
+  function reset(){ bank = shuffle(answers.concat(set.extra || [])).map(w => ({w, used:false})); fill = answers.map(() => null); selGap = null; checked = false; }
+  function render(){
+    let g = 0;
+    const text = parts.map((p, i) => {
+      if (i % 2 === 0) return esc(p);
+      const gi = g++, b = fill[gi];
+      let cls = selGap === gi ? "sel" : "";
+      if (checked) cls = b !== null && bank[b].w.toLowerCase() === answers[gi].toLowerCase() ? "right" : "wrong";
+      return `<button class="gap ${cls}" data-act="gap" data-g="${gi}">${b !== null ? esc(bank[b].w) : "&nbsp;"}</button>`;
+    }).join("");
+    const bankHtml = bank.map((b, i) => `<button class="card-chip ${b.used ? "used" : ""}" data-act="word" data-b="${i}" ${b.used || checked ? "disabled" : ""}>${esc(b.w)}</button>`).join("");
+    const full = fill.every(x => x !== null);
+    let bottom;
+    if (!checked) bottom = `<div class="row"><button class="btn primary" data-act="check" ${full ? "" : "disabled"}>Controleer</button></div>`;
+    else {
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      bottom = `<div class="msg ${goed === answers.length ? "good" : "bad"}">${goed} van de ${answers.length} juist.</div>
+        ${goed < answers.length ? `<div class="review">${answers.map((a, gi) => bank[fill[gi]].w.toLowerCase() === a.toLowerCase() ? "" : `<div>Gat ${gi + 1}: niet „${esc(bank[fill[gi]].w)}” maar <b>${esc(a)}</b></div>`).join("")}</div>` : ""}
+        <div class="row"><button class="btn primary" data-act="retry">Opnieuw</button><button class="btn" data-act="back">Terug</button></div>`;
+    }
+    view(shell(set.titel, lesNaam(set.les), `<div class="task">Tik op een woord om het in het volgende lege vakje te zetten. Tik op een ingevuld vakje om het woord terug te leggen. Let op: er zijn ${(set.extra || []).length} woorden te veel.</div>
+      <div class="gtext">${text}</div>${checked ? "" : `<div class="bank">${bankHtml}</div>`}${bottom}`));
+  }
+  reset(); render(); window.scrollTo(0, 0);
+  act = {
+    back,
+    word: d => {
+      const b = +d.b; if (bank[b].used) return;
+      let gi = selGap !== null && fill[selGap] === null ? selGap : fill.indexOf(null);
+      if (gi < 0) return;
+      fill[gi] = b; bank[b].used = true; selGap = null; render();
+    },
+    gap: d => {
+      if (checked) return; const gi = +d.g;
+      if (fill[gi] !== null) { bank[fill[gi]].used = false; fill[gi] = null; selGap = gi; }
+      else selGap = selGap === gi ? null : gi;
+      render();
+    },
+    check: () => {
+      checked = true;
+      const goed = fill.filter((b, gi) => bank[b].w.toLowerCase() === answers[gi].toLowerCase()).length;
+      saveBest(set.id, Math.round(goed / answers.length * 100)); render();
+    },
+    retry: () => { reset(); render(); }
+  };
+}
+
+/* ---------------- MINI-TOETS ---------------- */
+function genQ(card){
+  const pool = shuffle(H.kaarten.filter(c => c.t === card.t && c !== card && c.a !== card.a && c.v !== card.v)).slice(0, 3);
+  let v, juist, fout;
+  if (card.t === "datum") { v = `Wat gebeurde er in ${card.v}?`; juist = card.a; fout = pool.map(c => c.a); }
+  else if (card.t === "persoon") { v = `Wie was dit? „${card.a}”`; juist = card.v; fout = pool.map(c => c.v); }
+  else if (Math.random() < .5) { v = `Wat betekent „${card.v}”?`; juist = card.a; fout = pool.map(c => c.a); }
+  else { v = `Welk begrip past bij: „${card.a}”?`; juist = card.v; fout = pool.map(c => c.v); }
+  return prepQ({v, o:[juist, ...fout], a:0, u:""});
+}
+function toets(){
+  const id = "toets|" + H.id + "|" + les;
+  let qs, n, antwoorden;
+  function reset(){
+    const mc = shuffle(H.mc.filter(inItem)).slice(0, 4).map(prepQ);
+    const kaart = shuffle(H.kaarten.filter(inItem)).slice(0, 10 - mc.length).map(genQ);
+    qs = shuffle(mc.concat(kaart)); n = 0; antwoorden = [];
+  }
+  function render(){
+    if (n >= qs.length) {
+      const goed = qs.filter((q, i) => antwoorden[i] === q.ans).length, pct = Math.round(goed / qs.length * 100);
+      saveBest(id, pct);
+      const wrong = qs.map((q, i) => antwoorden[i] === q.ans ? "" : `<div>${esc(q.v)}<br>Jij: ${esc(q.opts[antwoorden[i]])}<br>➜ <b>${esc(q.opts[q.ans])}</b></div>`).join("");
+      return resultaat("Mini-toets", pct, `<p>${goed} van de ${qs.length} juist.</p>${wrong ? `<div class="review">${wrong}</div>` : ""}`, () => { reset(); bindT(); render(); }, home);
+    }
+    const q = qs[n];
+    view(shell("Mini-toets", (lesNaam(les) || "Alles") + " · de antwoorden zie je op het einde", `<div class="counter"><span>Vraag ${n + 1} van ${qs.length}</span></div>
+      <div class="bar-prog"><i style="width:${n / qs.length * 100}%"></i></div>
+      <div class="q"><div class="vraag">${esc(q.v)}</div><div class="ans">${q.opts.map((o, i) => `<button data-act="kies" data-i="${i}">${esc(o)}</button>`).join("")}</div></div>`));
+  }
+  function bindT(){
+    act = { back: home, kies: d => { antwoorden[n] = +d.i; n++; render(); window.scrollTo(0, 0); } };
+  }
+  reset(); bindT(); render(); window.scrollTo(0, 0);
+}
+
+/* ---------------- START (met optionele link #type/id) ---------------- */
+(function start(){
+  const [type, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const starters = {sorteer, volgorde, verbind, gaten};
+  if (starters[type]) { const s = H[type].find(x => x.id === id); if (s) return starters[type](s, () => setList(type)); return setList(type); }
+  if (type === "kaarten") return kaarten();
+  if (type === "mc") return meerkeuze();
+  if (type === "toets") return toets();
+  home();
+})();
+</script>
+</body>
+</html>
