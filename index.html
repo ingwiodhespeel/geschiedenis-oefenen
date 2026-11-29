@@ -175,6 +175,14 @@ footer .links{display:flex;gap:16px}
   .flash .front{font-size:1.35rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.flash .backside ul.ans{text-align:left;margin:0;padding-left:20px;font-size:1rem;line-height:1.45}
+.flash .backside ul.ans li{margin:4px 0}
+.flash.doel .front{font-size:1.15rem;font-weight:600}
+.btn.mid{background:#fff4d6;color:#7a5a00;border-color:#f0d58a}
+.dlist{list-style:none;padding:0;margin:0}.dlist li{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);margin:10px 0;padding:12px 14px}
+.dlist summary{cursor:pointer;font-weight:600;display:flex;gap:10px;align-items:flex-start}.dlist summary::-webkit-details-marker{display:none}
+.dlist .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--line)}.dlist .dot.s2{background:#2e9d5b}.dlist .dot.s1{background:#e0a800}.dlist .dot.s0{background:#d9534f}
+.dlist ul{margin:8px 0 2px;padding-left:22px}.dlist li li{background:none;box-shadow:none;margin:3px 0;padding:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -942,7 +950,7 @@ const app = document.getElementById("app");
 const KEY = "geschiedenis-oefenen-v1";
 let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { store = {}; }
-function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; }
+function initStore(){ store.best = store.best || {}; store.known = store.known || {}; store.days = store.days || {}; store.log = store.log || []; store.err = store.err || {}; store.doel = store.doel || {}; }
 initStore();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
 function saveBest(id, pct){ store.best[id] = Math.max(store.best[id] || 0, pct); save(); }
@@ -978,7 +986,10 @@ function endRun(pct){ if (cur) { cur.pct = pct; cur.fin = true; save(); } }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+// Leerdoelen (studiefiches) met kort antwoord uit de cursus
+const DOELEN = {"h1":[["l1","Ik ken de tijdvakken en scharnierdata van de Westerse tijdrekening.",["Prehistorie ➜ 3500 v.C. eerste schrift ➜ Oude Nabije Oosten ➜ 800 v.C. stadstaten ➜ Klassieke Oudheid","➜ 476 val West-Romeinse Rijk ➜ Middeleeuwen ➜ 1492 Columbus ➜ Vroegmoderne tijd","➜ 1789 Franse Revolutie ➜ Moderne tijd ➜ 1945 einde Tweede Wereldoorlog ➜ Hedendaagse tijd"]],["l1","Ik kan verklaren waarom de Westerse tijdrekening niet overal gebruikt wordt.",["Een tijdrekening is een afspraak, gebaseerd op gebeurtenissen van één cultuur (Europa).","Andere regio's gebruiken andere namen en andere scharnierdata, die passen bij hun eigen gebied.","Voorbeeld: Mexico had geen Klassieke Oudheid."]],["l1","Ik ken de structuurbegrippen van tijd, ruimte, de domeinen, historisch redeneren en het gebruik van bronnen en kan ze gebruiken.",["Tijd: tijdvakken en scharnierdata.","Ruimte: lokaal, regionaal, nationaal, continentaal, mondiaal · stedelijk/ruraal · continentaal/maritiem · open/gesloten · centrum/periferie.","Domeinen: politiek, economisch, sociaal, cultureel · daarnaast de redeneerwijzen en de soorten bronnen."]],["l1","Ik kan de tijdlijn gebruiken om te situeren.",["Zet gebeurtenissen van oud naar recent.","Noteer bij elke gebeurtenis de datum, wat er gebeurt en waarom het belangrijk is.","Geef elk domein een eigen kleur of symbool."]],["l1","Ik kan de structuurbegrippen toepassen op een historische kaart.",["Kijk naar de titel en de legende.","Vraag: wanneer? hoe ver ingezoomd? land of zee, stad of platteland? welk domein?","Voorbeeld: kaart Verdrag van Verdun = 9de eeuw · Frankische Rijk · Vikingen over zee (maritiem) · politiek domein."]],["l2","Ik kan de redeneerwijzen in een bron en in de inhoud herkennen.",["Oorzaak (duurt al langer) · aanleiding (directe aanzet) · gevolg · toeval · evolutie (geleidelijk) · revolutie (snel) · continuïteit (blijft) · discontinuïteit (verandert).","Let op signaalwoorden: omdat/doordat = oorzaak · daardoor/dus = gevolg · geleidelijk = evolutie · plots = revolutie · bleef = continuïteit · verdween = discontinuïteit."]],["l3","Ik kan een bron kritisch analyseren en beoordelen op bruikbaarheid: stappenplan toepassen.",["Stap 1 context: soort bron, maker, situeren in tijd – ruimte – domein.","Stap 2 denken MET de bron: informatie eruit halen, vergelijken met andere bronnen.","Stap 3 denken OVER de bron: bruikbaar en betrouwbaar? wie, wanneer, is één bron genoeg?","Bruikbaarheid hangt af van je vraag."]]],"h2":[["l1","Ik kan aantonen dat de val van het West-Romeinse Rijk een geleidelijk proces was en het onderscheid maken tussen interne en externe factoren.",["In 476 werd de laatste keizer afgezet, maar het rijk ging al eeuwenlang langzaam achteruit.","Intern (binnen het rijk): zwakke keizers, rijk in twee, legerleiders willen macht, munten minder waard, slechte economie, onbetrouwbare soldaten.","Extern (van buiten): de Hunnen, klimaatverandering, hongersnood bij de Germanen ➜ druk op de grenzen."]],["l1","Ik kan het concept van de volksverhuizingen verklaren aan de hand van push- en pullfactoren.",["Volksverhuizingen = hele Germaanse stammen trekken naar het Romeinse Rijk (4e–5e eeuw).","Push: de Hunnen, klimaatverandering, hongersnood, bevolkingsgroei, uitgeputte grond.","Pull: bescherming door het leger, vruchtbare grond, voedselvoorraden, handel."]],["l1","Ik kan aantonen welke Romeinse elementen bleven doorleven en welke veranderden op politiek, sociaal, economisch en cultureel vlak.",["Verandert: geschreven Romeins recht ➜ Germaans gewoonterecht · geldeconomie ➜ ruilhandel, autarkische dorpen · Germaanse talen en gewoontes.","Blijft: Romeins recht als kerkrecht · een beetje handel · Latijn in de Kerk · de Kerk bewaart Romeinse boeken · rondboog in kerken."]],["l1","Ik kan het historische concept van migratie en vluchtelingencrises uit de vroege middeleeuwen actualiseren door te vergelijken met hedendaagse krantenkoppen en actuele migratiestromen (oorlog, klimaat, schaarste).",["Toen: Germanen vluchten voor de Hunnen, klimaat en honger.","Ook vandaag vluchten mensen door oorlog, klimaat en schaarste.","Migratie is van alle tijden, met problemen én voordelen."]],["l2","Ik kan het ontstaan en de uitbreiding van het Frankische Rijk schetsen onder de Merovingers (o.a. Clovis) en de Karolingers (o.a. Karel de Grote).",["Merovingers: Childerik eerste koning · Clovis (481–511) verslaat andere Frankische koningen, verovert veel land en wordt christen.","Vadsige koningen ➜ de hofmeier krijgt alle macht · 732 Karel Martel wint bij Poitiers.","751 Pepijn de Korte eerste Karolinger · Karel de Grote verovert een groot deel van West-Europa · 800 keizer."]],["l2","Ik kan de politieke en religieuze wisselwerking uitleggen.",["Koning en Kerk helpen elkaar.","Clovis wordt christen: eenheid, lijm tussen Gallo-Romeinen en Germanen, geestelijken helpen bij het bestuur · de paus krijgt meer christenen.","Pepijn helpt de paus ➜ mag koning worden · Karel verdedigt de Kerk ➜ paus Leo III kroont hem tot keizer (800)."]],["l2","Ik kan de bestuurlijke en culturele vernieuwingen onder Karel de Grote toelichten.",["Bestuur: gouwen met een gouwgraaf of hertog · marken (grensgebied) met een markgraaf · zendgraven controleren · Karel reist van palts naar palts · centralistisch rijk.","Karolingische renaissance: paleisscholen, zeven vrije kunsten, Karolingische minuskel, capitularia, Vita Karoli, rijksannalen, Paltskapel in Aken."]],["l2","Ik kan de aanleiding, de inhoud en de gevolgen van het Verdrag van Verdun (843) uitleggen.",["Oorzaak: Salische erfwet (alle zonen erven een gelijk deel) · aanleiding: de zonen van Lodewijk de Vrome vechten om de erfenis.","Inhoud: het rijk in 3 · Karel de Kale westen, Lotharius I midden, Lodewijk de Duitser oosten.","Gevolg: zwak rijk ➜ Vikingen vallen makkelijk aan."]],["l2","Ik kan bronnen vergelijken om maatschappelijke situaties te analyseren (bijv. het verschil in de behandeling van Franken vs. Romeinen in het recht, of vergelijkende teksten over Vikingen).",["Lex Salica: een Frank beroven kost 62,5 goudstukken, een Romein maar 30 ➜ niet iedereen is gelijk.","Over de Vikingen: monniken (slachtoffers) beschrijven wrede moordenaars ➜ eenzijdig · archeologie toont ook boeren, handelaars en kunstenaars."]],["l2","Ik kan het fenomeen van mythevorming en standplaatsgebondenheid herkennen en toelichten: Slag bij Poitiers (732) en Karel de Grote als 'Vader van Europa'.",["Poitiers (732): eurocentrische en extreemrechtse bewegingen gebruiken de slag als bewijs dat 'Europa de islam versloeg', terwijl Karel Martel gewoon zijn land verdedigde.","Karel 'vader van Europa': eerste keizerrijk na Rome, verenigde West-Europa, één geloof, meer onderwijs en kunst ➜ gevoel van eenheid. Dat beeld kwam pas later."]],["l3","Ik kan het inhoudelijke en historische verschil uitleggen tussen de begrippen 'Noorman' en 'Viking'.",["Noorman = iemand uit Scandinavië, de Germanen van het noorden.","Viking = een Noorman die op tocht gaat om te plunderen."]],["l3","Ik kan de maatschappij van de Noormannen op verschillende domeinen beschrijven.",["Politiek: jarl als leider, later koninkrijken · de thing (vergadering van vrije mannen).","Cultureel: polytheïsten · Yggdrasil, Asgard, Midgard, Walhalla.","Economisch: boeren en veetelers, autarkisch, ruileconomie, handel of plunderen.","Sociaal: jarls, karls, thralls · veel sociale mobiliteit · oudste zoon erft · vrouw beter af dan elders."]],["l3","Ik kan de push- en pullfactoren voor de Vikingaanvallen in Europa formuleren.",["Push: weinig landbouwgrond + bevolkingsgroei · alleen de oudste zoon erft · ruzies tussen jarls · betere schepen (drakars).","Pull: Europa verdeeld en onstabiel · rijke, onbewaakte kloosters · vruchtbare grond."]],["l3","Ik kan de impact van de Vikingen op het Europese continent en Engeland toelichten.",["Engeland: Great Heathen Army (865) · Danegeld · Wessex en de Danelaw · Engeland wordt één land · Vikingwoorden (window, cake).","Frankische Rijk: Vikingen vallen snel aan via de rivieren, de koning is te traag ➜ lokale heren met mottekastelen ➜ boeren worden horigen ➜ 877 leen erfelijk ➜ begin feodale stelsel."]]],"h4":[["l1","Ik kan uitleggen hoe uit Germaanse, Romeinse en christelijke invloeden een nieuwe samenleving ontstaat.",["Vanaf de 5e eeuw Germaanse koninkrijken in plaats van Rome.","Er blijft veel Romeins over, en het christendom wordt belangrijk: bisschoppen en abten worden raadgevers van de koning.","De drie culturen groeien samen tot één nieuwe samenleving: de versmelting."]],["l1","Ik kan kenmerken van de middeleeuwse samenleving aan hun oorsprong koppelen.",["Germaans: mondelinge rechtspraak en bestuur · kaas en melk · hemd en broek · Nederlands en Duits.","Romeins: grootgrondbezit als basis van macht · wijn · Latijn als cultuurtaal.","Christelijk: staatsgodsdienst · leven op het ritme van de Kerk · Latijn als kerktaal."]],["l1","Ik kan uitleggen hoe de Germaanse volksverhuizingen invloed hadden op de talen in onze streken.",["De Germanen worden de baas ➜ hun taal vervangt het Latijn en het Keltisch.","West-Germaans ➜ Oudnederlands ➜ rond 1200 Middelnederlands ➜ Nederlands."]],["l1","Ik kan verklaren hoe de huidige taalgrens ontstond.",["Germanen trekken Gallië binnen, maar niet alle Gallo-Romeinen vertrekken.","Soms nemen de Gallo-Romeinen de Germaanse taal over, soms omgekeerd ➜ gemengd gebied met taaleilanden.","De taaleilanden verdwijnen ➜ een smalle grens blijft ➜ 1962: België legt de taalgrens vast."]],["l1","Ik kan met voorbeelden aantonen dat historische gebeurtenissen vandaag nog zichtbaar zijn in taal en plaatsnamen.",["Het Nederlands is een Germaanse taal.","Plaatsnamen (toponiemen) op -gem en -zele: Evergem, Wevelgem, Herzele, Zele."]],["l1","Ik kan uitleggen hoe het beeld van de middeleeuwen veranderde doorheen de tijd.",["Vroegmoderne tijd: donkere tijd, barbaarsheid, cultureel dieptepunt.","19e eeuw (industrialisatie): romantisch beeld, heimwee naar ridderlijkheid, godsdienstigheid en sociale orde.","Nu (historici): genuanceerd, maar spectaculaire onderwerpen krijgen meer aandacht."]],["l2","Ik kan de drie standen van de middeleeuwse samenleving benoemen en beschrijven.",["Clerus: geestelijken, bidden voor het zielenheil (hoge en lage clerus).","Adel: edelen, strijden, besturen en beschermen (hoge en lage adel).","Derde stand: ca. 90% van de mensen, werken (horigen en lijfeigenen)."]],["l2","Ik kan de rechten, plichten en voorrechten van clerus, adel en derde stand vergelijken.",["Clerus: bidden, besturen, geloof verspreiden · geen belastingen, veel grond, eigen rechtbank, krijgt de tiend.","Adel: besturen, beschermen, oorlog voeren · geen belastingen, veel grond, eigen rechtbank.","Derde stand: werken, belasting betalen, karweien · geen voorrechten."]],["l2","Ik kan uitleggen hoe de standenmaatschappij is ontstaan.",["Onveilige tijden ➜ Frankische krijgers bieden boeren bescherming ➜ in ruil werken de boeren voor hen ➜ adel en derde stand.","Geestelijken kunnen lezen en schrijven ➜ helpen bij het bestuur ➜ eigen stand: de clerus.","Later zegt de clerus: 'God wil het zo'."]],["l2","Ik kan verklaren waarom sociale mobiliteit in de middeleeuwen beperkt was.",["Je stand hing af van je geboorte en was vastgelegd in de wet.","Alleen via de clerus: die mag niet trouwen ➜ haalt mensen uit de andere standen (derde stand ➜ lage clerus, adel ➜ hoge clerus)."]],["l3","Ik kan uitleggen waarom het feodale stelsel ontstond.",["Karel de Grote kon zijn enorme rijk niet alleen besturen.","De koning geeft grond aan edelen in ruil voor trouw en hulp: een contract (leenstelsel)."]],["l3","Ik kan uitleggen hoe de wederzijdse rechten en plichten binnen het leenstelsel werkten.",["Leenheer geeft een leen + bescherming.","Leenman (vazal) geeft trouw (eed van trouw) + legerdienst + belasting + raad + losgeld als de heer gevangen zit.","Horige boeren zitten niet in het contract."]],["l3","Ik kan verklaren hoe erfelijke lenen leidden tot een afname van de koninklijke macht.",["Invallen + ruzie tussen de erfgenamen ➜ vazallen willen niet meer in het leger.","877: Karel de Kale maakt lenen erfelijk ➜ het leen blijft in de familie ➜ de koning krijgt het nooit terug.","Hij kan er niemand meer mee belonen ➜ hij verliest macht."]],["l3","Ik kan het verband uitleggen tussen het feodale stelsel en de decentralisatie van het bestuur.",["Decentralisatie = de macht wordt verdeeld over meerdere personen.","Leenmannen geven zelf lenen weg, voelen zich koning in hun eigen leen ➜ rond 1000 'feodale chaos'.","Voorbeelden: Capetingers met een klein kroondomein · Slag bij Woeringen (1288): de koning doet niets."]]],"h5":[["l2","Ik kan uitleggen hoe het christendom zich verspreidde in West-Europa.",["Christenen voelen een zendingsopdracht ➜ missionarissen bekeren heidenen.","Bisschoppen en monniken stichten kloosters en abdijen · koningen helpen mee (Clovis laat zich dopen, Dagobert I sticht abdijen).","7e eeuw: Sint-Amandus in Gent (Sint-Pieters- en Sint-Baafsabdij)."]],["l2","Ik kan uitleggen hoe christelijke en heidense gebruiken met elkaar versmolten.",["Verbieden hielp weinig ➜ oude feesten krijgen een christelijke betekenis (religieuze mengcultuur).","Winterzonnewende ➜ Kerstmis · lentefeest ➜ Pasen · feest voor de doden ➜ Allerzielen · zomerzonnewende ➜ Sint-Jansdag.","Heiligen vervangen een beetje de oude goden."]],["l2","Ik kan beschrijven hoe het geloof het dagelijks leven van de middeleeuwse mens beïnvloedde.",["Parochies rond een parochiekerk.","Jaar: kerkelijke feestdagen · week: zondag rust · dag: de klokken geven het uur · leven: doopsel, huwelijk, dood in de kerk.","Iedereen gelovig en bijgelovig · heiligen en relikwieën."]],["l4","Ik kan uitleggen wat bedoeld wordt met mensen in de marge.",["Mensen die niet beantwoorden aan de normen en verwachtingen van een samenleving.","Een marginaal leeft aan de rand van de samenleving: armen, zieken, mensen met een beperking, vreemdelingen · ook vrouwen en sommige kinderen."]],["l4","Ik kan met voorbeelden aantonen hoe armen, zieken of vrouwen behandeld werden in de middeleeuwen.",["Armen: zorg in abdijen en kloosters, armentafels (12e eeuw), bedelordes en begijnhoven.","Zieken: melaatsen buitengesloten (teken dragen, niet in kerken of op markten), behalve in een abdij.","Vrouwen: patriarchale samenleving, niet in het openbaar, huwelijkspolitiek."]],["l4","Ik kan uitleggen waarom mensen soms werden uitgesloten of gediscrimineerd.",["Weinig wetenschappelijke kennis ➜ geen verklaring voor ziekte of beperking ➜ angst.","Bovennatuurlijke verklaring: 'straf van God', 'bezeten' ➜ uitsluiting en discriminatie."]],["l4","Ik kan het verschil uitleggen tussen inclusie en segregatie.",["Inclusie = mensen laten deelnemen aan de samenleving of groep (een nieuwe leerling meenemen in een groepswerk).","Segregatie = mensen of groepen gescheiden houden of uitsluiten (iemand bewust uit de groepschat houden)."]],["l4","Ik kan gelijkenissen en verschillen noemen tussen de middeleeuwen en vandaag op het vlak van gelijke kansen en inclusie.",["Vrouwen: toen patriarchaal · nu in veel landen dezelfde rechten, maar nog ongelijkheid (minder loon, manosphere).","Kinderen: toen geen school voor arme kinderen · nu Kinderrechtenverdrag, maar niet elk kind krijgt dezelfde kansen.","Discriminatie komt nog altijd vaak uit angst en onwetendheid."]],["l4","Ik kan vanuit mijn eigen perspectief uitleggen waarom ik een bepaald idee heb over een historisch element (vb. Eleonora van Aquitanië en de rol van de vrouw en school).",["Hier geef je je eigen mening en zeg je waarom.","Uit de cursus: Eleonora erfde Aquitanië, werd koningin van Frankrijk en daarna van Engeland en bestuurde actief mee.","Ze doorbreekt het stereotype 'vrouwen hadden geen macht', maar ze is een uitzondering.","School: arme kinderen gingen niet naar school · rijke kinderen kregen een privéleraar, abdijschool of stadsschool."]]]};
 // Normaliseer data
+HOOFDSTUKKEN.forEach(H => { H.doelen = (DOELEN[H.id] || []).map(([les, v, a]) => ({les, v, a, id: H.id + "|doel|" + v})); });
 HOOFDSTUKKEN.forEach(H => {
   H.kaarten = H.kaarten.map(([les, t, v, a]) => ({les, t, v, a, id: H.id + "|" + v}));
   H.mc = H.mc.map(([les, v, o, a, u]) => ({les, v, o, a, u}));
@@ -1014,6 +1025,7 @@ function badge(id){
 }
 
 const TYPES = [
+  {id:"doelen", naam:"Leerdoelen", ico:"📋", uitleg:"Kan ik dit uitleggen? Met kort antwoord"},
   {id:"kaarten", naam:"Flashcards", ico:"🃏", uitleg:"Begrippen, personen en jaartallen"},
   {id:"sorteer", naam:"Sorteren", ico:"🗂️", uitleg:"Leg elk kaartje in de juiste kolom"},
   {id:"volgorde", naam:"Volgorde", ico:"🔢", uitleg:"Zet in de juiste volgorde"},
@@ -1029,7 +1041,10 @@ function home(){
     .map(([id, n]) => `<button class="chip ${les === id ? "on" : ""}" data-act="les" data-id="${id}">${esc(n)}</button>`).join("");
   const tiles = TYPES.map(T => {
     let meta = "", prog = "";
-    if (T.id === "kaarten") {
+    if (T.id === "doelen") {
+      const c = H.doelen.filter(inItem); const k = c.filter(x => store.doel[x.id] === 2).length;
+      meta = `${c.length} doelen`; prog = `${k}/${c.length} kan ik`;
+    } else if (T.id === "kaarten") {
       const c = H.kaarten.filter(inItem); const k = c.filter(x => store.known[x.id]).length;
       meta = `${c.length} kaarten`; prog = `${k}/${c.length} gekend`;
     } else if (T.id === "mc") {
@@ -1053,6 +1068,7 @@ function home(){
     les: d => { les = d.id; home(); },
     open: d => {
       if (d.type === "kaarten") return kaarten();
+      if (d.type === "doelen") return doelen();
       if (d.type === "mc") return meerkeuze();
       if (d.type === "toets") return toets();
       setList(d.type);
@@ -1077,6 +1093,7 @@ function overzicht(){
   const setTypes = ["sorteer", "volgorde", "verbind", "gaten"];
   const lessen = HOOFDSTUKKEN.map(HC => `<li class="hchap">${esc(HC.titel)}</li>` + HC.lessen.concat([{id:"mix", kort:"Hele hoofdstuk"}]).map(L => {
     const cs = HC.kaarten.filter(k => k.les === L.id), known = cs.filter(k => store.known[k.id]).length;
+    const ds = HC.doelen.filter(k => L.id === "mix" ? false : k.les === L.id), dk = ds.filter(k => store.doel[k.id] === 2).length;
     const sets = setTypes.flatMap(t => HC[t].filter(s => s.les === L.id));
     const done = sets.filter(s => store.best[s.id] !== undefined);
     const avg = done.length ? Math.round(done.reduce((a, s) => a + store.best[s.id], 0) / done.length) : null;
@@ -1084,6 +1101,7 @@ function overzicht(){
     const mc = store.best["mc|" + HC.id + "|" + sk], tt = store.best["toets|" + HC.id + "|" + sk];
     const pct = (cs.length ? known / cs.length : 0) * 50 + (sets.length ? done.length / sets.length : 0) * 50;
     const lines = [];
+    if (ds.length) lines.push(`Leerdoelen: <b>${dk}/${ds.length}</b> kan ik`);
     if (cs.length) lines.push(`Flashcards: <b>${known}/${cs.length}</b> gekend`);
     if (sets.length) lines.push(`Oefeningen: <b>${done.length}/${sets.length}</b> gedaan${avg !== null ? ` · gemiddeld ${avg}%` : ""}`);
     lines.push(`Meerkeuze${L.id === "mix" ? " (alles)" : ""}: ${mc !== undefined ? `<b>${mc}%</b>` : "—"} · Mini-toets${L.id === "mix" ? " (alles)" : ""}: ${tt !== undefined ? `<b>${tt}%</b>` : "—"}`);
@@ -1109,7 +1127,7 @@ function overzicht(){
       <div class="read" id="k-read">${readout(13)}</div>
       <div class="plot"><span class="ytop">${top} min</span><div class="bars">${bars}</div></div><div class="days">${days}</div>
       <p class="note">Minuten per dag, laatste 14 dagen. Tik op een dag voor details. Alleen actieve tijd telt: per antwoord maximaal anderhalve minuut.</p></div>
-    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
+    <div class="box"><h2>Per les</h2><ul class="tlist">${lessen}</ul><p class="note">Kan ik = bij de leerdoelen de laatste keer ‘Kan ik’. Gekend = bij de flashcards de laatste keer ‘Kende ik’. Percentage = helft flashcards, helft oefeningen gedaan.</p></div>
     <div class="box"><h2>Oefenbeurten</h2><ul class="rlist">${runs}</ul></div>
     <div class="box"><h2>Wat nog moeilijk is</h2><ul class="hard">${hard}</ul></div>
     <p class="note center">Deze gegevens staan alleen op dit toestel, in deze browser.</p>`), true);
@@ -1183,6 +1201,59 @@ function kaarten(){
       if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
       else if (flipped && e.key === "ArrowRight") answer(true);
       else if (flipped && e.key === "ArrowLeft") answer(false);
+    }
+  };
+}
+
+/* ---------------- LEERDOELEN ---------------- */
+function doelen(){
+  let alleenNiet = false, lijst = false, queue = [], flipped = false, total = 0, gekend = 0;
+  const statusNaam = ["Nog niet", "Bijna", "Kan ik"];
+  function build(){
+    let c = H.doelen.filter(inItem);
+    if (alleenNiet) c = c.filter(k => store.doel[k.id] !== 2);
+    queue = shuffle(c); total = queue.length; gekend = 0; flipped = false;
+    begin("Leerdoelen", lesNaam(les) || "Alles", les);
+  }
+  const ans = k => `<ul class="ans">${k.a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  function render(){
+    const opts = `<div class="opts"><button class="toggle ${!lijst ? "on" : ""}" data-act="modus" data-id="kaart">🃏 Een voor een</button><button class="toggle ${lijst ? "on" : ""}" data-act="modus" data-id="lijst">📋 Lijst</button>${lijst ? "" : `<button class="toggle ${alleenNiet ? "on" : ""}" data-act="niet">Alleen nog niet ‘Kan ik’</button>`}</div>`;
+    if (lijst) {
+      const items = H.doelen.filter(inItem).map(k => { const st = store.doel[k.id]; return `<li><details><summary><span class="dot ${st === undefined ? "" : "s" + st}" title="${st === undefined ? "nog niet geoefend" : statusNaam[st]}"></span><span>${esc(k.v)}<br><small style="color:var(--muted);font-weight:400">${esc(lesNaam(k.les))}${st === undefined ? "" : " · " + statusNaam[st]}</small></span></summary>${ans(k).replace('class="ans"', "")}</details></li>`; }).join("");
+      view(shell("Leerdoelen", lesNaam(les) || "Alles", opts + `<p class="note">Tik op een doel om het korte antwoord te zien. 🟢 kan ik · 🟡 bijna · 🔴 nog niet</p><ul class="dlist">${items}</ul>`));
+      return;
+    }
+    if (!queue.length) {
+      view(shell("Leerdoelen", lesNaam(les) || "Alles", opts + `<div class="result"><div class="score ok">${total ? "Klaar!" : "—"}</div><p class="msg">${total ? `Je hebt alle ${total} leerdoelen doorlopen.` : "Geen leerdoelen met deze keuze."}</p><div class="row center"><button class="btn primary" data-act="again">Opnieuw</button><button class="btn" data-act="back">Terug</button></div></div>`));
+      return;
+    }
+    const k = queue[0];
+    view(shell("Leerdoelen", lesNaam(les) || "Alles", opts +
+      `<div class="counter"><span>Nog ${queue.length} doelen</span><span>✓ ${gekend} kan ik</span></div>
+      <button class="flash doel" data-act="flip" aria-live="polite"><span class="kind">Leerdoel · ${esc(lesNaam(k.les))}</span>
+        <div class="front">${esc(k.v)}</div>${flipped ? `<div class="backside">${ans(k)}</div>` : `<span class="hint">Zeg eerst zelf je antwoord. Tik dan om het korte antwoord te zien (spatie)</span>`}</button>
+      ${flipped ? `<div class="row center"><button class="btn bad" data-act="nog">✗ Nog niet</button><button class="btn mid" data-act="bijna">~ Bijna</button><button class="btn good" data-act="ok">✓ Kan ik</button></div>` : ""}`));
+  }
+  function answer(lvl){
+    const k = queue.shift();
+    store.doel[k.id] = lvl; rec("d|" + k.v, k.v, k.a[0], lvl === 2);
+    if (lvl === 2) gekend++; else if (lvl === 1) queue.push(k); else queue.splice(Math.min(3, queue.length), 0, k);
+    flipped = false; render();
+  }
+  build(); render(); window.scrollTo(0, 0);
+  act = {
+    back: home,
+    flip: () => { flipped = !flipped; render(); },
+    ok: () => answer(2), bijna: () => answer(1), nog: () => answer(0),
+    niet: () => { alleenNiet = !alleenNiet; build(); render(); },
+    modus: d => { lijst = d.id === "lijst"; if (!lijst) build(); render(); },
+    again: () => { build(); render(); },
+    key: e => {
+      if (lijst || !queue.length) return;
+      if (e.key === " ") { e.preventDefault(); flipped = !flipped; render(); }
+      else if (flipped && e.key === "ArrowRight") answer(2);
+      else if (flipped && e.key === "ArrowDown") answer(1);
+      else if (flipped && e.key === "ArrowLeft") answer(0);
     }
   };
 }
