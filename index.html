@@ -1160,6 +1160,7 @@ function kaarten(){
   const typeNaam = {begrip:"Begrip", persoon:"Persoon", datum:"Jaartal"};
   function render(){
     const fchips = [["alle","Alles"],["begrip","Begrippen"],["persoon","Personen"],["datum","Jaartallen"]]
+      .filter(([id]) => id === "alle" || H.kaarten.some(k => k.t === id))
       .map(([id, n]) => `<button class="toggle ${filter === id ? "on" : ""}" data-act="filter" data-id="${id}">${n}</button>`).join("");
     const opts = `<div class="opts">${fchips}<button class="toggle ${omgekeerd ? "on" : ""}" data-act="omk">⇄ Omgekeerd</button><button class="toggle ${alleenNieuw ? "on" : ""}" data-act="nieuw">Alleen nog niet gekend</button></div>`;
     if (!queue.length) {
